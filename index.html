@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>ShebsTalksAI News</title>
+<meta name="description" content="AI news you can listen to, every day at 7am, 1pm, 6pm and 9pm UK time.">
+<link rel="canonical" href="https://www.shebul.com/shebstalksai/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ShebsTalksAI News"><meta property="og:title" content="ShebsTalksAI News"><meta property="og:description" content="AI news you can listen to, every day at 7am, 1pm, 6pm and 9pm UK time."><meta property="og:url" content="https://www.shebul.com/shebstalksai/"><meta property="og:image" content="https://www.shebul.com/shebstalksai/thumb.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:'Schibsted Grotesk';src:url(sg.woff2) format('woff2');font-weight:400 900;font-display:swap}
+:root{color-scheme:light dark;--page:light-dark(#fff,#10132a);--text:light-dark(#14172b,#eef0fb);--soft:light-dark(#565b75,#b3b8d4);--band:light-dark(#eeeff6,#191d3a);--card:light-dark(#fff,#252a4d);--chip:light-dark(#e3e5f0,#2c3258);--link:light-dark(#16204f,#c3ccff);--mark:light-dark(#ffe08a,#4a4fa0);--edge:light-dark(#6a6f8a,#8a90b5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+.morning{--chat:#d5370f;--chatink:#fff;--bg:#ffc93c;--ink:#2b1a00;--sun:#f2542d;--sunink:#1f0700;--r1:#ffb02e;--r2:#ffbc34;--r3:#ffc338}
+.lunch{--chat:#d5370f;--chatink:#fff;--bg:#8ed1f7;--ink:#06263a;--sun:#ffe14d;--sunink:#2b2100;--r1:#bde5fb;--r2:#a9ddfa;--r3:#9bd7f8}
+.evening{--chat:#2e0a02;--chatink:#fff;--bg:#ff7f5c;--ink:#2e0a02;--sun:#ffd9b8;--sunink:#3a1002;--r1:#ff9f7c;--r2:#ff916e;--r3:#ff8765}
+.night{--chat:#ff5a3d;--chatink:#111538;--bg:#1b2466;--ink:#fff;--sun:#e6eaff;--sunink:#1b2466;--r1:#35408c;--r2:#2a3479;--r3:#222c6f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--text);font:17px/1.55 'Schibsted Grotesk','Helvetica Neue',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:800;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.03em}
+button,select,input,summary{font:inherit;cursor:pointer}button{border:0}
+a{color:var(--link)}svg{flex:none;display:block;fill:currentColor}[hidden]{display:none!important}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.band{padding:clamp(40px,6vw,80px) clamp(20px,5vw,64px)}.in{max-width:1152px;margin:auto}
+#top{position:relative;overflow:hidden;background:var(--bg);color:var(--ink);padding:24px clamp(20px,5vw,64px) clamp(36px,5vw,64px);transition:background-color .5s}
+#top header{position:relative;z-index:4;display:flex;gap:8px 20px;justify-content:space-between;align-items:center}
+#brand{font-size:32px;font-weight:800;letter-spacing:-.04em;line-height:1}#brand span{display:flex;align-items:center;gap:.16em;white-space:nowrap}
+#brand em{position:relative;font-style:normal;background:var(--chat);color:var(--chatink);border-radius:.22em;padding:.12em .2em .16em}#brand em::after{content:"";position:absolute;left:.2em;top:calc(100% - 1px);width:.32em;height:.32em;background:inherit;clip-path:polygon(0 0,100% 0,0 100%)}
+#brand b{display:block;font-weight:500;font-size:.62em;letter-spacing:0;margin-top:.12em}
+#tools{display:flex;gap:8px 18px;align-items:center;font-size:16px;font-weight:500;white-space:nowrap}
+
+#sound{position:relative}
+#sound summary{list-style:none;border:1.5px solid;border-radius:99px;min-height:44px;padding:0 18px;display:flex;align-items:center}
+#sound summary::-webkit-details-marker{display:none}
+#sound div{position:absolute;right:0;top:54px;width:min(300px,calc(100vw - 40px));background:var(--page);color:var(--text);border-radius:14px;padding:18px;display:grid;gap:14px;box-shadow:0 10px 34px #0005;white-space:normal}
+#sound label{display:grid;gap:6px}#sound select{min-height:48px;width:100%;padding:0 12px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--text);font-size:16px}
+#sound .chk{display:flex;gap:10px;align-items:center;min-height:44px}#music{width:22px;height:22px;accent-color:#3a49b8}
+#hero{display:flex;flex-wrap:wrap;gap:40px 56px;align-items:center;justify-content:space-between;padding-top:clamp(28px,4vw,56px);max-width:1280px;margin:auto}
+#words{position:relative;z-index:2;flex:1 1 320px;max-width:700px;display:grid;gap:22px}
+#cover{flex:none;margin:0 auto}
+#state{font-size:19px;font-weight:700;line-height:1.35}
+h1{font-size:clamp(36px,5.2vw,66px);line-height:1.02;letter-spacing:-.035em;overflow-wrap:break-word}
+#sub{font-size:19px;max-width:32em}#msg{font-weight:700;border:1.5px solid;border-radius:12px;padding:12px 16px}
+#disc{position:relative;flex:none;margin:clamp(26px,3.4vw,44px) auto 34px;width:clamp(250px,31vw,390px);aspect-ratio:1}
+#disc>i{position:absolute;border-radius:50%;transition:background-color .5s,opacity .6s}
+#disc>i:nth-child(1){inset:-130%;background:var(--r3)}#disc>i:nth-child(2){inset:-76%;background:var(--r2)}#disc>i:nth-child(3){inset:-32%;background:var(--r1)}
+#sun{position:absolute;inset:0;border-radius:50%;background:var(--sun);transition:background-color .5s}
+#pic{position:absolute;inset:-20% 0 0;overflow:hidden;border-radius:0 0 50% 50%/0 0 41.67% 41.67%}#pic img{position:absolute;width:120%;height:auto;max-width:none;left:-6.4%;top:1.7%}
+#live{position:absolute;z-index:2;left:50%;bottom:-30px;transform:translateX(-50%);width:284px;height:68px;padding:0 22px;border-radius:99px;background:#fff;color:#14172b;display:grid;grid-template-columns:28px 88px 88px;gap:12px;align-items:center;justify-content:center;text-align:left;white-space:nowrap;box-shadow:0 6px 22px #0003;outline-color:var(--ink)!important}
+#live:hover{background:#f1f2fa}#live svg{width:28px;height:28px}#live b{font-size:22px;font-weight:800}
+#ll{--dot:#8a90a8;display:flex;gap:10px;align-items:center;font-size:16px;font-weight:700;color:#565b75}#ll.live{--dot:#ff3b30;color:#14172b}#ll.play{--dot:#2f6bff;color:#14172b}
+#ll i{position:relative;flex:none;width:11px;height:11px;border-radius:50%;background:var(--dot)}#ll i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--dot);opacity:0}
+#ll.live i,#ll.play i{animation:dot 1.6s ease-in-out infinite}#ll.live i::after,#ll.play i::after{animation:halo 1.6s ease-out infinite}
+@keyframes dot{50%{opacity:.55}}@keyframes halo{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(2.5);opacity:0}}
+#by{position:relative;z-index:2;text-align:center;font-size:16px;font-weight:700}
+#today{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#today button{text-align:left;background:var(--bg);color:var(--ink);padding:22px clamp(20px,2.2vw,28px) 26px;display:flex;flex-direction:column;gap:10px;min-height:128px}
+#today button:disabled{cursor:default}#today button:focus-visible{outline-offset:-6px}#today button:hover:enabled p{text-decoration:underline;text-underline-offset:3px}
+#today div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%}#today b{font-size:44px;line-height:1;font-weight:800;letter-spacing:-.04em}#today span{font-size:15px;font-weight:700}#today strong{font-size:19px;font-weight:800;line-height:1.2;margin-bottom:-4px}#today p{line-height:1.3;font-weight:500}
+#script{margin-top:36px;display:grid;gap:36px}
+article{display:flex;flex-wrap:wrap;gap:14px 56px;padding-top:28px;border-top:2px solid}
+article>div:first-child{flex:1 1 300px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}article>div:last-child{flex:2 1 320px;display:grid;gap:16px;align-content:start}
+article h3{font-size:27px;line-height:1.12;letter-spacing:-.02em}article p{max-width:64ch}article p .on{background:var(--mark);border-radius:3px}
+.go{min-width:166px;min-height:44px;padding:0 18px 0 14px;border-radius:99px;background:var(--chip);color:var(--text);font-size:16px;font-weight:700;display:flex;gap:9px;align-items:center}.go.now{background:#1b2466;color:#fff}
+.src{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;color:var(--soft)}.src a{font-weight:500}
+#recs{background:var(--band)}#recs .in{display:grid;gap:32px}
+#bar{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
+#find{flex:0 1 340px;min-height:48px;padding:0 18px;border:1.5px solid var(--edge);border-radius:99px;background:var(--card);color:var(--text);cursor:text}#find::placeholder{color:var(--soft);opacity:1}
+#list{display:grid;gap:32px}.day{display:flex;flex-wrap:wrap;gap:12px 56px}.day h3{flex:1 1 200px;font-size:20px;line-height:1.3}.day>div{flex:4 1 320px;display:grid;gap:4px}
+.rec{text-align:left;border-radius:10px;background:var(--card);color:var(--text);display:flex;align-items:center;gap:16px;padding:0 18px 0 0;min-height:64px;overflow:hidden}
+.rec b{flex:none;align-self:stretch;width:74px;display:grid;place-items:center;background:var(--bg);color:var(--ink);font-size:18px;font-weight:800}.rec span{flex:1;font-weight:500;line-height:1.3;padding:10px 0}.rec:hover span{text-decoration:underline;text-underline-offset:3px}
+#more{justify-self:start;min-height:48px;padding:0 24px;border-radius:99px;background:var(--text);color:var(--page);font-weight:700}
+footer{background:#1b2466;color:#fff;padding:40px clamp(20px,5vw,64px)}footer .in{display:flex;flex-wrap:wrap;gap:12px 56px;justify-content:space-between}footer b{font-size:20px;font-weight:800}footer p{flex:0 1 620px}
+#player{position:fixed;inset:auto 0 0;z-index:9;background:#14172b;color:#fff;border-top:1px solid #3a3f5e;display:flex;align-items:center;gap:12px;padding:16px clamp(16px,5vw,64px) 12px}
+#player div{flex:1;line-height:1.3}#player strong,#player small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#player small{font-size:15px;color:#c9cde4}
+#player button{min-height:46px;padding:0 16px;border:1.5px solid #8a90b5;border-radius:99px;background:none;color:#fff;font-size:16px;font-weight:700}#player #play{min-width:104px;background:#ff7f5c;border-color:#ff7f5c;color:#2e0a02;padding:0 22px}
+#player u{position:absolute;left:0;top:0;height:5px;background:#ff7f5c}.dock{padding-bottom:78px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:960px){#today{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){#hero{gap:26px}#cover{order:-1}#disc{margin-top:30px}}
+@media(max-width:520px){#today{grid-template-columns:minmax(0,1fr)}#prev,#next{display:none}#brand{font-size:23px}#tools{gap:12px}}
+@media(prefers-reduced-motion:reduce){#ll.live i,#ll.play i{animation:dot 2s ease-in-out infinite!important}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<section id="top" class="night">
+<header><div id="brand"><span>ShebsTalks<em>AI</em></span><b>News</b></div><div id="tools"><span id="clock"></span><details id="sound"><summary>Voice</summary><div><label>Read by <select id="voice"></select></label><label class="chk"><input type="checkbox" id="music" checked>Music between bulletins</label></div></details></div></header>
+<div id="hero"><div id="words"><p id="state">Latest bulletin</p><h1 id="bt">Tuning in…</h1><p id="sub"></p><p id="msg" role="status" hidden></p></div>
+<div id="cover"><div id="disc"><i></i><i></i><i></i><div id="sun"></div><div id="pic"><img src="shebs-2.webp" width="1086" height="1088" alt="Shebs, Technology Editor of ShebsTalksAI News, in a navy jacket and patterned white shirt"></div><button id="live"><svg viewBox="0 0 84 84" aria-hidden="true"><path id="icon"/></svg><b id="lt">Listen</b><span id="ll"><i></i><span id="lx">Off air</span></span></button></div><p id="by">Shebs, Technology Editor</p></div></div>
+</section>
+<section id="today" aria-label="Today's bulletins"></section>
+<section id="now" class="band"><div class="in"><h2 id="what">In this bulletin</h2><div id="script"><p>Your first bulletin will appear here.</p></div></div></section>
+<section id="recs" class="band"><div class="in"><div id="bar"><h2>Catch up</h2><label class="vh" for="find">Search past bulletins</label><input id="find" type="search" placeholder="Search past bulletins"></div><div id="list"></div><button id="more" hidden>Show earlier bulletins</button></div></section>
+<footer><div class="in"><b>ShebsTalksAI News</b><p>Stories are found, written and read by AI. Every story lists its sources, so you can check it. News at 7am and 6pm, AI tool of the day at 1pm, AI explained at 9pm. All UK time.</p></div></footer>
+<div id="player" role="region" aria-label="Player" hidden><u id="prog"></u><div><strong id="ps"></strong><small id="pb"></small></div><button id="prev">Back</button><button id="play">Pause</button><button id="next">Next</button></div>
+<script>{
+const $=i=>document.getElementById(i),SLOTS=[7,13,18,21],TYPES={7:'news',13:'tool',18:'news',21:'explained'},NAMES={news:'News',tool:'AI tool of the day',explained:'AI explained'},nice=h=>h>12?h-12+'pm':h+'am';
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const TZ='Europe/London',fmt=o=>new Intl.DateTimeFormat('en-GB',{timeZone:TZ,...o});
+const fClock=fmt({hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}),fDay=fmt({weekday:'long',day:'numeric',month:'long'}),fTime=fmt({hour:'numeric',minute:'2-digit',hour12:true});
+const secs=()=>{const[h,m,s]=fClock.format(new Date()).split(':').map(Number);return h*3600+m*60+s};
+const nextSlot=()=>{const s=secs();return SLOTS.find(h=>h*3600>s)??SLOTS[0]};
+const say=t=>t.replace(/ShebsTalksAI/g,'Shebs Talks A.I.').replace(/\bAI\b/g,'A.I.');
+const cut=t=>String(t).replace(/([.!?]["”’]?)\s+/g,'$1\u0001').split('\u0001').filter(Boolean);
+const words=t=>t.split(/\s+/).length;
+let all=[],shown=null,tuned=false,lastLive=null,cur=null,token=0,talking=false,failed=false;
+
+const linesOf=b=>(b.segments||[]).flatMap((s,si)=>cut(s.text||'').map((text,k)=>({text,si,k})));
+const metas=new Map(),est=b=>linesOf(b).reduce((a,l)=>a+words(l.text)/2.5+.35,0),len=b=>metas.get(b.id)?.heart?.d||est(b);
+const aired=()=>all.filter(b=>Date.parse(b.airAt)<=Date.now());
+const when=b=>{const d=new Date(b.airAt);return fDay.format(d)+', '+fTime.format(d).replace(':00','').replace(' ','')};
+const note=t=>{$('msg').textContent=t||'';$('msg').hidden=!t};
+
+/* sound: the soft bed between bulletins, made in the browser. The jingle is part of each recording */
+let ac,bed;
+const audio=()=>{try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}};
+const tone=(f,at,d,v,type='sine')=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(v,at+Math.min(.04+d*.25,1.2));g.gain.linearRampToValueAtTime(0,at+d);o.connect(g).connect(ac.destination);o.start(at);o.stop(at+d+.05)};
+const chords=[[147,220,277,330],[123,185,247,294],[98,196,247,370],[110,220,277,330]];let ci=0;
+const bedOn=()=>{if(bed||!ac||!$('music').checked)return;const go=()=>{const t=ac.currentTime;chords[ci++%4].forEach((f,i)=>tone(f,t+i*.35,7,.035))};go();bed=setInterval(go,6000)};
+const bedOff=()=>{clearInterval(bed);bed=0};
+
+/* voices */
+const synth=window.speechSynthesis;
+/* five natural-sounding voices: the 3 best female and 2 best male this device offers */
+const FEM='sonia libby maisie ava emma jenny aria michelle serena kate stephanie martha samantha zoe karen moira tessa hazel susan zira catherine natasha allison susan female'.split(' ');
+const MAL='ryan thomas andrew brian guy christopher eric daniel arthur oliver jamie evan tom lee rishi george david mark william male'.split(' ');
+const ROBOT=/albert|bad news|bahh|bells|boing|bubbles|cellos|eddy|flo|fred|good news|grandma|grandpa|jester|junior|kathy|organ|ralph|reed|rocko|sandy|shelley|superstar|trinoids|whisper|wobble|zarvox|compact|espeak/i;
+const first=v=>v.name.replace(/^(microsoft|google|apple)\s+/i,'').split(/[\s(-]/)[0].toLowerCase();
+const sexOf=v=>{const n=v.name.toLowerCase(),f=first(v);if(/\bfemale\b/.test(n)||FEM.includes(f))return'f';if(/\bmale\b/.test(n)||MAL.includes(f))return'm';return''};
+const score=v=>{const n=v.name;let s=/natural|neural|online/i.test(n)?100:/premium/i.test(n)?90:/enhanced/i.test(n)?80:/^google/i.test(n)?60:/siri/i.test(n)?85:30;if(/en.GB/i.test(v.lang))s+=12;else if(/en.(IE|AU|NZ)/i.test(v.lang))s+=4;if(!v.localService)s+=2;return s};
+const key=v=>first(v)+'|'+sexOf(v);
+const nameOf=v=>{const f=FEM.includes(first(v))||MAL.includes(first(v))?first(v):'',c=/en.GB/i.test(v.lang)?'British':/en.US/i.test(v.lang)?'American':/en.AU/i.test(v.lang)?'Australian':/en.IE/i.test(v.lang)?'Irish':/en.IN/i.test(v.lang)?'Indian':'English';const sx=sexOf(v);return f?f[0].toUpperCase()+f.slice(1)+(sx?', '+(sx==='f'?'female':'male'):'')+', '+c:(/^google/i.test(v.name)?'Google, ':'')+(sx==='f'?'female, ':sx==='m'?'male, ':'voice, ')+c};
+const devVoices=()=>{const all=(synth?.getVoices()||[]).filter(v=>/^en/i.test(v.lang)&&!ROBOT.test(v.name)).sort((a,b)=>score(b)-score(a)),seen=new Set(),out=[];
+ const pick=(sx,n)=>{for(const v of all){if(!n)break;if(sexOf(v)===sx&&!seen.has(key(v))){seen.add(key(v));out.push(v);n--}}};
+ pick('f',3);pick('m',2);for(const v of all){if(out.length>=5)break;if(!seen.has(key(v))){seen.add(key(v));out.push(v)}}return out};
+/* recorded readers: one mp3 per bulletin and reader in audio/, with the start time of every sentence in audio/<id>.json */
+[['heart','Heart, female'],['michael','Michael, male']].forEach(([v,t])=>{const o=el('option','',t);o.value=v;$('voice').append(o)});
+if(store.get('radio-reader')==='michael')$('voice').value='michael';
+synth?.getVoices();
+const au=new Audio(),clips=new Map();let blessed=false;
+/* phones allow sound only from a tap, so the player starts on a moment of silence while the recording loads */
+const bless=()=>{if(blessed)return;blessed=true;const n=800,d=new DataView(new ArrayBuffer(44+n)),w=(o,t)=>[...t].forEach((c,i)=>d.setUint8(o+i,c.charCodeAt(0)));
+ w(0,'RIFF');d.setUint32(4,36+n,true);w(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,8000,true);d.setUint16(32,1,true);d.setUint16(34,8,true);w(36,'data');d.setUint32(40,n,true);for(let i=0;i<n;i++)d.setUint8(44+i,128);
+ au.src=URL.createObjectURL(new Blob([d],{type:'audio/wav'}));au.play().catch(()=>{})};
+const meta=async b=>{if(!metas.has(b.id)){try{const r=await fetch(`audio/${b.id}.json`);if(r.ok)metas.set(b.id,await r.json());else if(r.status===404)metas.set(b.id,null)}catch{}}return metas.get(b.id)||null};
+const clip=(b,m)=>{const v=m[$('voice').value]?$('voice').value:'heart',k=`${b.id}-${v}`;if(!clips.has(k)){if(clips.size>5){const o=clips.keys().next().value;clips.get(o).then(c=>c.url!==cur?.url&&URL.revokeObjectURL(c.url)).catch(()=>{});clips.delete(o)}
+ const p=fetch(`audio/${k}.mp3`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(x=>({url:URL.createObjectURL(new Blob([x],{type:'audio/mpeg'})),t:m[v].t}));p.catch(()=>clips.delete(k));clips.set(k,p)}return clips.get(k)};
+
+const LOOK=h=>h<11?'morning':h<16?'lunch':h<20?'evening':'night';
+const fHour=fmt({hour:'2-digit',hourCycle:'h23'}),fDate=fmt({year:'numeric',month:'2-digit',day:'2-digit'});
+const hourOf=b=>+fHour.format(new Date(b.airAt)),dateOf=d=>fDate.format(new Date(d)),short=b=>fTime.format(new Date(b.airAt)).replace(':00','').replace(' ','');
+const mins=b=>Math.max(1,Math.round(len(b)/60)),stories=b=>b.segments.map((s,si)=>({...s,si})).filter(s=>s.kind!=='intro'&&s.kind!=='outro');
+const PLAY='M24 13v58a3 3 0 0 0 4.6 2.5l45-29a3 3 0 0 0 0-5l-45-29A3 3 0 0 0 24 13z',PAUSE='M18 12h17v60H18zM49 12h17v60H49z';
+const tri=n=>{const N='http://www.w3.org/2000/svg',s=document.createElementNS(N,'svg'),p=document.createElementNS(N,'path');s.setAttribute('viewBox','0 0 84 84');s.setAttribute('width',n);s.setAttribute('height',n);s.setAttribute('aria-hidden','true');p.setAttribute('d',PLAY);s.append(p);return s};
+const put=(e,t)=>{if(e.textContent!==t)e.textContent=t};
+
+const segNow=()=>cur?.lines[cur.i]?.si??-1;
+const mark=()=>{document.querySelectorAll('#script .on').forEach(e=>e.classList.remove('on'));if(cur&&shown===cur.b&&talking){const l=cur.lines[cur.i];document.querySelector(`[data-l="${l?.si}-${l?.k}"]`)?.classList.add('on')}};
+const silence=()=>{token++;talking=false;au.pause();synth?.cancel()};
+const done=()=>{talking=false;if(cur)cur.i=0;if(tuned){cur=null;bedOn()}ui()};
+function device(i,t){
+ if(t!==token)return;if(i>=cur.lines.length)return done();
+ if(!synth){talking=false;tuned=false;ui();return note('This app has no voice available. Open the station in Safari or Chrome, or read the stories below.')}
+ cur.i=i;cur.wait=false;cur.url=null;ui();const u=new SpeechSynthesisUtterance(say(cur.lines[i].text)),v=devVoices(),p=v[0];
+ u.lang=p?.lang||'en-GB';if(p)u.voice=p;let started=false;cur.u=u;
+ u.onstart=()=>{started=true};
+ u.onend=()=>{if(t===token)setTimeout(()=>device(i+1,t),cur.lines[i+1]?.si!==cur.lines[i].si?450:40)};
+ u.onerror=e=>{if(t===token&&!/interrupted|canceled/.test(e.error)){silence();tuned=false;ui();note('The voice stopped. Tap Listen to try again.')}};
+ synth.speak(u);
+ note('This bulletin has no recording yet, so your device is reading it.');
+ setTimeout(()=>{if(t===token&&!started&&cur.i===i){silence();tuned=false;ui();note('No voice started. Check your volume, or open the station in Safari or Chrome.')}},8000)}
+/* the recording first; the device's own voice only if a bulletin has no recording */
+async function read(i,t,at){
+ const b=cur.b;if(metas.has(b.id)&&!metas.get(b.id))return device(i,t);
+ cur.wait=true;ui();
+ try{const m=await meta(b);if(t!==token)return;if(!m)return device(i,t);
+  const c=await clip(b,m);if(t!==token)return;
+  if(c.t.length!==cur.lines.length)return device(i,t);
+  cur.url=c.url;cur.t=c.t;au.src=c.url;
+  if(at==null)at=c.t[i];if(at>0){if(au.readyState<1)await new Promise((y,n)=>{au.addEventListener('loadedmetadata',y,{once:true});au.addEventListener('error',n,{once:true})});if(t!==token)return;au.currentTime=at}
+  await au.play();if(t!==token)return;cur.wait=false;label();ui()
+ }catch(e){if(t!==token)return;if(e?.name==='NotAllowedError'){silence();cur.wait=false;ui();return note('Tap Listen once more to start the sound.')}device(i,t)}}
+au.ontimeupdate=()=>{if(!talking||!cur?.url||cur.wait)return;let i=cur.t.length-1;while(i>0&&cur.t[i]>au.currentTime+.05)i--;if(i!==cur.i){cur.i=i;ui()}};
+au.onended=()=>{if(talking&&cur?.url&&!cur.wait)done()};
+const label=()=>{const m=navigator.mediaSession;if(!m)return;try{m.metadata=new MediaMetadata({title:cur.b.title,artist:'ShebsTalksAI News',album:when(cur.b)});m.setActionHandler('play',()=>{if(!talking&&cur)resume()});m.setActionHandler('pause',()=>{if(talking)pause()});m.setActionHandler('previoustrack',()=>jump(-1));m.setActionHandler('nexttrack',()=>jump(1))}catch{}};
+function start(b,i,live,at){
+ silence();bedOff();audio();bless();note('');const t=token;cur={b,i,lines:linesOf(b),air:live==='auto'||live==='join'};
+ if(shown!==b)show(b);talking=true;ui();
+ const go=()=>{if(t===token)read(i,t,at)};
+ go()}
+function resumeAt(i,at){const c=cur;silence();bedOff();audio();bless();const t=token;cur=c;cur.i=i;talking=true;ui();read(i,t,at)}
+const onAir=b=>b&&(Date.now()-Date.parse(b.airAt))/1000<len(b);
+function tune(){
+ const b=aired()[0];if(!b)return;tuned=true;lastLive=b.id;
+ if(onAir(b)){const e=(Date.now()-Date.parse(b.airAt))/1000,m=metas.get(b.id);let i=0;if(m)return start(b,0,'join',e);
+  let x=e;const L=linesOf(b);while(i<L.length-1&&(x-=words(L[i].text)/2.5+.35)>0)i++;return start(b,i,'join')}
+ start(b,0)}
+let stay=false;
+const pause=()=>{stay=tuned;tuned=false;silence();ui()};
+const resume=()=>{cur.air=false;tuned=stay;if(tuned)lastLive=aired()[0]?.id??null;resumeAt(cur.i,cur.url?au.currentTime:null)};
+const toggle=()=>{if(talking)return pause();if(tuned){tuned=false;bedOff();return ui()}if(cur&&cur.b===shown&&cur.i>0)return resume();if(!shown||shown===aired()[0])return tune();playRec(shown)};
+$('live').onclick=toggle;$('play').onclick=toggle;
+/* a chosen recording plays once and does not join the live station afterwards */
+function playRec(b){tuned=false;start(b,0);scrollTo({top:0})}
+const jump=d=>{if(!cur?.b)return;cur.air=false;const n=cur.b.segments.length-1,s=Math.max(0,Math.min(n,segNow()+d));resumeAt(Math.max(0,cur.lines.findIndex(l=>l.si===s)))};
+$('prev').onclick=()=>jump(-1);$('next').onclick=()=>jump(1);
+const playStory=si=>{if(cur?.b===shown){cur.air=false;if(!talking)tuned=stay;resumeAt(cur.lines.findIndex(l=>l.si===si))}else{tuned=false;start(shown,linesOf(shown).findIndex(l=>l.si===si))}};
+$('music').onchange=()=>{store.set('radio-music',$('music').checked?'1':'0');if(!$('music').checked)bedOff();else if(tuned&&!talking)bedOn()};
+if(store.get('radio-music')==='0')$('music').checked=false;
+$('voice').onchange=()=>{store.set('radio-reader',$('voice').value);if(talking&&cur)resumeAt(cur.i)};
+addEventListener('click',e=>{if(!$('sound').contains(e.target))$('sound').open=false});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('sound').open=false});
+
+const typeOf=b=>NAMES[b.type]?b.type:'news';
+function show(b){shown=b;put($('what'),typeOf(b)==='news'?'In this bulletin':NAMES[typeOf(b)]);$('bt').textContent=b.title||'Bulletin';$('top').className=LOOK(hourOf(b));
+ $('script').replaceChildren(...stories(b).map(s=>{const a=el('article'),l=el('div'),r=el('div'),g=el('button','go'),p=el('p');
+ g.dataset.s=s.si;g.append(tri(16),el('span','','Play this story'));g.onclick=()=>playStory(s.si);l.append(el('h3','',s.headline||''),g);
+ cut(s.text||'').forEach((t,k)=>{const x=el('span','',t);x.dataset.l=s.si+'-'+k;p.append(x,' ')});r.append(p);
+ const src=(s.sources||[]).filter(x=>/^https:\/\//.test(x.url));if(src.length){const m=el('div','src');m.append(el('span','','Sources'));src.forEach(x=>{const h=el('a','',x.name);h.href=x.url;h.target='_blank';h.rel='noopener';m.append(h)});r.append(m)}
+ a.append(l,r);return a}));queueMicrotask(ui);meta(b).then(m=>{ui();if(m)clip(b,m).catch(()=>{})})}
+
+/* today's strip: one panel per slot, in that slot's colour */
+const panels=SLOTS.map(h=>{const b=el('button',LOOK(h)),d=el('div'),tag=el('span'),p=el('p');d.append(el('b','',nice(h)),tag);b.append(d,el('strong','',NAMES[TYPES[h]]),p);b.onclick=()=>b.item&&playRec(b.item);$('today').append(b);return{h,b,tag,p}});
+const slotOf=h=>{const t=dateOf(Date.now());return aired().find(b=>dateOf(b.airAt)===t&&hourOf(b)===h&&b.slot!=='launch')};
+const strip=(a,left)=>{const s=secs(),up=SLOTS.find(h=>h*3600>s);panels.forEach(({h,b,tag,p})=>{const x=slotOf(h),late=h*3600<=s;b.item=x;b.disabled=!x;put(p,x?x.title:late?'Nothing in this slot today':h===up?'Starts in '+left:'Still to come');put(tag,x?(cur?.b===x&&talking?'Playing':x===a?'Latest':'Listen'):h===up?'Up next':'')})};
+
+/* past bulletins by day, with search */
+let sig='',full=false;
+function recs(force){const a=aired(),k=a.map(b=>b.id+b.v).join()+dateOf(Date.now());if(k===sig&&!force)return;sig=k;
+ if(a[0]&&!talking&&(!cur||cur.i===0)&&(!shown||a[0]!==shown&&!force))show(a[0]);
+ const q=$('find').value.trim().toLowerCase(),today=new Set(SLOTS.map(slotOf)),days=new Map();
+ a.filter(b=>q?(b.title+' '+b.segments.map(s=>s.headline).join(' ')).toLowerCase().includes(q):!today.has(b)).forEach(b=>{const d=dateOf(b.airAt);days.has(d)||days.set(d,[]);days.get(d).push(b)});
+ const all=[...days.values()],cutTo=q||full?all:all.slice(0,3);$('more').hidden=cutTo.length===all.length;
+ $('list').replaceChildren(...(all.length?cutTo.map(g=>{const d=el('div','day'),r=el('div');r.append(...g.map(b=>{const x=el('button','rec'),t=el('b',LOOK(hourOf(b)),short(b));if(short(b).length>5)t.style.fontSize='15px';x.append(t,el('span','',b.title),tri(18));x.onclick=()=>playRec(b);return x}));d.append(el('h3','',fDay.format(new Date(g[0].airAt))),r);return d}):[el('p','',q?'No bulletins match that search.':'Past bulletins appear here the day after they air.')]))}
+$('find').oninput=()=>recs(true);$('more').onclick=()=>{full=true;recs(true)};
+
+let heroSeen=true;new IntersectionObserver(e=>{heroSeen=e[0].isIntersecting;ui()}).observe($('live'));
+function ui(){
+ const a=aired()[0],si=segNow(),here=cur?.b?.segments[si]?.headline,mid=cur&&cur.b===shown&&(talking||cur.i>0);
+ document.body.classList.toggle('talk',talking);
+ $('icon').setAttribute('d',talking||tuned?PAUSE:PLAY);
+ const live=!!shown&&(shown===a&&onAir(a)||talking&&cur?.b===shown&&cur.air),mode=talking&&cur?.wait?'':live?'live':talking?'play':'';
+ put($('lt'),talking?'Pause':tuned?'Stop':mid?'Resume':'Listen');
+ $('ll').className=mode;put($('lx'),talking&&cur?.wait?'Loading':live?'Live':talking?'Playing':'Off air');
+ document.querySelectorAll('.go').forEach(g=>{const on=talking&&cur?.b===shown&&+g.dataset.s===si;g.classList.toggle('now',on);put(g.lastChild,on?'Playing':'Play this story')});
+ const dock=!!(cur?.b&&(talking||cur.i>0)&&!heroSeen);$('player').hidden=!dock;document.body.classList.toggle('dock',dock);
+ if(dock){put($('ps'),here||cur.b.title);put($('pb'),when(cur.b));put($('play'),talking?'Pause':'Resume');$('prog').style.width=100*cur.i/cur.lines.length+'%'}
+ mark();tick()}
+function tick(){
+ put($('clock'),fClock.format(new Date()).slice(0,5)+' UK');recs();
+ const a=aired()[0];if(tuned&&a&&a.id!==lastLive){lastLive=a.id;return start(a,0,'auto')}
+ const n=nextSlot();let s=n*3600-secs();const tom=s<=0;if(tom)s+=86400;const h=Math.floor(s/3600),m=Math.floor(s%3600/60),left=h?`${h} hr ${m} min`:m?`${m} min`:`${s} sec`;
+ strip(a,left);
+ const here=cur?.b===shown&&cur?.b?.segments[segNow()];
+ put($('state'),talking?(here?(here.kind==='intro'||here.kind==='outro'?'Now playing':'Now playing: '+here.headline):'Now playing'):tuned?'You are tuned in':!shown?'':shown===a?(onAir(a)?'On air now':(typeOf(a)==='news'?'Latest bulletin':NAMES[typeOf(a)])+', '+(dateOf(a.airAt)===dateOf(Date.now())?short(a):when(a))+', '+mins(a)+' min'):when(shown)+', '+mins(shown)+' min');
+ put($('sub'),failed?'Bulletins could not be loaded. Check your connection, then reopen the page.':tuned&&!talking?`${NAMES[TYPES[n]]} starts by itself at ${nice(n)}, in ${left}. Keep this page open.`:`Next: ${TYPES[n]==='news'?'news':NAMES[TYPES[n]]} at ${nice(n)}${tom?' tomorrow':''}, in ${left}.`)}
+setInterval(ui,1000);ui();
+/* bulletins come from bulletins.json beside the page */
+const pools={file:[],db:[]};
+const merge=()=>{const m=new Map();[...pools.file,...pools.db].forEach(b=>{if(b&&b.id&&b.airAt&&Array.isArray(b.segments))m.set(b.id,{...b,v:b.v||''})});
+ const next=[...m.values()].sort((a,b)=>Date.parse(b.airAt)-Date.parse(a.airAt));
+ all=next.map(b=>all.find(o=>o.id===b.id&&o.v===b.v&&o.airAt===b.airAt)||b);if(all.length){failed=false;clearTimeout(late)}tick()};
+const late=setTimeout(()=>{if(!all.length){failed=true;tick()}},15000);
+const load=()=>fetch('bulletins.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)){pools.file=j.map(b=>({...b,v:'f'+(b.segments||[]).map(s=>(s.text||'').length).join('.')}));merge()}}).catch(()=>{});
+load();setInterval(load,5*60000);
+/* ask the website to collect anything new, then show it */
+const collect=()=>fetch('collect.php',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.changed)load()}).catch(()=>{});
+collect();setInterval(collect,4*60000);
+}</script></body></html>
