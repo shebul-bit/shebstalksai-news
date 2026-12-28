@@ -226,10 +226,10 @@ const strip=(a,left)=>{const s=secs(),up=SLOTS.find(h=>h*3600>s);panels.forEach(
 let sig='',full=false;
 function recs(force){const a=aired(),k=a.map(b=>b.id+b.v).join()+dateOf(Date.now());if(k===sig&&!force)return;sig=k;
  if(a[0]&&!talking&&(!cur||cur.i===0)&&(!shown||a[0]!==shown&&!force))show(a[0]);
- const q=$('find').value.trim().toLowerCase(),today=new Set(SLOTS.map(slotOf)),days=new Map();
- a.filter(b=>q?(b.title+' '+b.segments.map(s=>s.headline).join(' ')).toLowerCase().includes(q):!today.has(b)).forEach(b=>{const d=dateOf(b.airAt);days.has(d)||days.set(d,[]);days.get(d).push(b)});
+ const q=$('find').value.trim().toLowerCase(),days=new Map(),now=dateOf(Date.now());
+ a.filter(b=>q?(b.title+' '+b.segments.map(s=>s.headline).join(' ')).toLowerCase().includes(q):true).forEach(b=>{const d=dateOf(b.airAt);days.has(d)||days.set(d,[]);days.get(d).push(b)});
  const all=[...days.values()],cutTo=q||full?all:all.slice(0,3);$('more').hidden=cutTo.length===all.length;
- $('list').replaceChildren(...(all.length?cutTo.map(g=>{const d=el('div','day'),r=el('div');r.append(...g.map(b=>{const x=el('button','rec'),t=el('b',LOOK(hourOf(b)),short(b));if(short(b).length>5)t.style.fontSize='15px';x.append(t,el('span','',b.title),tri(18));x.onclick=()=>playRec(b);return x}));d.append(el('h3','',fDay.format(new Date(g[0].airAt))),r);return d}):[el('p','',q?'No bulletins match that search.':'Past bulletins appear here the day after they air.')]))}
+ $('list').replaceChildren(...(all.length?cutTo.map(g=>{const d=el('div','day'),r=el('div');r.append(...g.map(b=>{const x=el('button','rec'),t=el('b',LOOK(hourOf(b)),short(b));if(short(b).length>5)t.style.fontSize='15px';x.append(t,el('span','',b.title),tri(18));x.onclick=()=>playRec(b);return x}));d.append(el('h3','',dateOf(g[0].airAt)===now?'Today':fDay.format(new Date(g[0].airAt))),r);return d}):[el('p','',q?'No bulletins match that search.':'Bulletins appear here as soon as they air.')]))}
 $('find').oninput=()=>recs(true);$('more').onclick=()=>{full=true;recs(true)};
 
 let heroSeen=true;new IntersectionObserver(e=>{heroSeen=e[0].isIntersecting;ui()}).observe($('live'));
