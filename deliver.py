@@ -22,7 +22,7 @@ whole = [i for i in ids if len(have.get(i, [])) == 3][:12]
 for i, fs in have.items():
     if i not in whole:
         for f in fs: os.remove(os.path.join(audio, f))
-site = ['index.html', 'sg.woff2', 'shebs-2.webp', 'thumb.jpg', 'icon.svg', 'bulletins.json']
+site = ['sg.woff2', 'shebs-2.webp', 'thumb.jpg', 'icon.svg', 'index.html', 'bulletins.json']
 names = ['audio/' + f for i in whole for f in sorted(have[i])] + [f for f in site if os.path.exists(os.path.join(here, f))]
 files = {n: hashlib.sha256(open(os.path.join(here, n), 'rb').read()).hexdigest() for n in names}
 json.dump({'newest': ids[0], 'files': files}, open(os.path.join(here, 'manifest.json'), 'w'), indent=1)
