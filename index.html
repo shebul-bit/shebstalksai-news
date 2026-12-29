@@ -29,11 +29,16 @@ a{color:var(--link)}svg{flex:none;display:block;fill:currentColor}[hidden]{displ
 #tools{display:flex;gap:8px 18px;align-items:center;font-size:16px;font-weight:500;white-space:nowrap}
 
 #sound{position:relative}
-#sound summary{list-style:none;border:1.5px solid;border-radius:99px;min-height:44px;padding:0 18px;display:flex;align-items:center}
+#sound summary{position:relative;list-style:none;border:1.5px solid;border-radius:99px;min-height:44px;padding:0 18px;display:flex;align-items:center}
 #sound summary::-webkit-details-marker{display:none}
-#sound div{position:absolute;right:0;top:54px;width:min(300px,calc(100vw - 40px));background:var(--page);color:var(--text);border-radius:14px;padding:18px;display:grid;gap:14px;box-shadow:0 10px 34px #0005;white-space:normal}
-#sound label{display:grid;gap:6px}#sound select{min-height:48px;width:100%;padding:0 12px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--text);font-size:16px}
-#sound .chk{display:flex;gap:10px;align-items:center;min-height:44px}#music{width:22px;height:22px;accent-color:#3a49b8}
+#sound[open] summary{background:var(--ink);border-color:var(--ink)}#sound[open] summary span{color:var(--bg)}
+#sound[open] summary::after{content:"";position:absolute;z-index:1;left:50%;top:calc(100% + 5px);width:26px;height:14px;margin-left:-13px;background:#fff;clip-path:polygon(50% 0,100% 100%,0 100%)}
+#sound form{position:absolute;right:0;top:62px;width:min(320px,calc(100vw - 40px));margin:0;padding:20px;border-radius:18px;background:#fff;color:#14172b;color-scheme:light;display:grid;gap:14px;box-shadow:0 12px 36px #0004;white-space:normal}
+#sound label{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+#sound select{min-height:50px;width:100%;padding:0 12px;border:1.5px solid #6a6f8a;border-radius:12px;background:#fff;color:#14172b;font-size:16px;font-weight:700}
+#sound form p{font-size:15px;line-height:1.4;font-weight:400;color:#565b75}
+#sound form button{min-height:50px;border-radius:99px;background:#d5370f;color:#fff;font-size:17px;font-weight:800;display:flex;gap:10px;align-items:center;justify-content:center}#sound form button:hover{background:#b52c0a}#sound form :focus-visible{outline-color:#14172b}
+#sound form svg{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 #hero{display:flex;flex-wrap:wrap;gap:40px 56px;align-items:center;justify-content:space-between;padding-top:clamp(28px,4vw,56px);max-width:1280px;margin:auto}
 #words{position:relative;z-index:2;flex:1 1 320px;max-width:700px;display:grid;gap:22px}
 #cover{flex:none;margin:0 auto}
@@ -81,7 +86,7 @@ footer{background:#1b2466;color:#fff;padding:40px clamp(20px,5vw,64px)}footer .i
 @media(prefers-reduced-motion:reduce){#ll.live i,#ll.play i{animation:dot 2s ease-in-out infinite!important}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <section id="top" class="night">
-<header><div id="brand"><span>ShebsTalks<em>AI</em></span><b>News</b></div><div id="tools"><span id="clock"></span><details id="sound"><summary>Voice</summary><div><label>Read by <select id="voice"></select></label><label class="chk"><input type="checkbox" id="music" checked>Music between bulletins</label></div></details></div></header>
+<header><div id="brand"><span>ShebsTalks<em>AI</em></span><b>News</b></div><div id="tools"><span id="clock"></span><details id="sound"><summary><span>Voice</span></summary><form><label for="voice">Choose your presenter</label><select id="voice"></select><p id="vnote"></p><button>Continue<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></form></details></div></header>
 <div id="hero"><div id="words"><p id="state">Latest bulletin</p><h1 id="bt">Tuning in…</h1><p id="sub"></p><p id="msg" role="status" hidden></p></div>
 <div id="cover"><div id="disc"><i></i><i></i><i></i><div id="sun"></div><div id="pic"><img src="shebs-2.webp?v=4" width="1086" height="1088" alt="Shebs, Technology Editor of ShebsTalksAI News, in a navy jacket and patterned white shirt"></div><button id="live"><svg viewBox="0 0 84 84" aria-hidden="true"><path id="icon"/></svg><b id="lt">Listen</b><span id="ll"><i></i><span id="lx">Off air</span></span></button></div><p id="by">Shebs, Technology Editor</p></div></div>
 </section>
@@ -104,7 +109,9 @@ const words=t=>t.split(/\s+/).length;
 let all=[],shown=null,tuned=false,lastLive=null,cur=null,token=0,talking=false,failed=false;
 
 const linesOf=b=>(b.segments||[]).flatMap((s,si)=>cut(s.text||'').map((text,k)=>({text,si,k})));
-const metas=new Map(),est=b=>linesOf(b).reduce((a,l)=>a+words(l.text)/2.5+.35,0),len=b=>metas.get(b.id)?.heart?.d||est(b);
+/* the chosen presenter, or the backup presenter when a programme has no recording in that voice */
+const pick=m=>m[$('voice').value]?$('voice').value:'heart';
+const metas=new Map(),est=b=>linesOf(b).reduce((a,l)=>a+words(l.text)/2.5+.35,0),len=b=>(()=>{const m=metas.get(b.id);return m?.[pick(m)]?.d||est(b)})();
 const aired=()=>all.filter(b=>Date.parse(b.airAt)<=Date.now());
 const when=b=>{const d=new Date(b.airAt);return fDay.format(d)+', '+fTime.format(d).replace(':00','').replace(' ','')};
 const note=t=>{$('msg').textContent=t||'';$('msg').hidden=!t};
@@ -114,7 +121,7 @@ let ac,bed;
 const audio=()=>{try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}};
 const tone=(f,at,d,v,type='sine')=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(v,at+Math.min(.04+d*.25,1.2));g.gain.linearRampToValueAtTime(0,at+d);o.connect(g).connect(ac.destination);o.start(at);o.stop(at+d+.05)};
 const chords=[[147,220,277,330],[123,185,247,294],[98,196,247,370],[110,220,277,330]];let ci=0;
-const bedOn=()=>{if(bed||!ac||!$('music').checked)return;const go=()=>{const t=ac.currentTime;chords[ci++%4].forEach((f,i)=>tone(f,t+i*.35,7,.035))};go();bed=setInterval(go,6000)};
+const bedOn=()=>{if(bed||!ac)return;const go=()=>{const t=ac.currentTime;chords[ci++%4].forEach((f,i)=>tone(f,t+i*.35,7,.035))};go();bed=setInterval(go,6000)};
 const bedOff=()=>{clearInterval(bed);bed=0};
 
 /* voices */
@@ -132,8 +139,8 @@ const devVoices=()=>{const all=(synth?.getVoices()||[]).filter(v=>/^en/i.test(v.
  const pick=(sx,n)=>{for(const v of all){if(!n)break;if(sexOf(v)===sx&&!seen.has(key(v))){seen.add(key(v));out.push(v);n--}}};
  pick('f',3);pick('m',2);for(const v of all){if(out.length>=5)break;if(!seen.has(key(v))){seen.add(key(v));out.push(v)}}return out};
 /* recorded readers: one mp3 per bulletin and reader in audio/, with the start time of every sentence in audio/<id>.json */
-[['heart','Heart, female'],['michael','Michael, male']].forEach(([v,t])=>{const o=el('option','',t);o.value=v;$('voice').append(o)});
-if(store.get('radio-reader')==='michael')$('voice').value='michael';
+[['shebs','Shebs, Technology Editor'],['heart','Grace, news presenter'],['michael','Michael, news presenter']].forEach(([v,t])=>{const o=el('option','',t);o.value=v;$('voice').append(o)});
+{const v=store.get('news-presenter');if(['heart','michael'].includes(v))$('voice').value=v}
 synth?.getVoices();
 const au=new Audio(),clips=new Map();let blessed=false;
 /* phones allow sound only from a tap, so the player starts on a moment of silence while the recording loads */
@@ -141,7 +148,7 @@ const bless=()=>{if(blessed)return;blessed=true;const n=800,d=new DataView(new A
  w(0,'RIFF');d.setUint32(4,36+n,true);w(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,8000,true);d.setUint16(32,1,true);d.setUint16(34,8,true);w(36,'data');d.setUint32(40,n,true);for(let i=0;i<n;i++)d.setUint8(44+i,128);
  au.src=URL.createObjectURL(new Blob([d],{type:'audio/wav'}));au.play().catch(()=>{})};
 const meta=async b=>{if(!metas.has(b.id)){try{const r=await fetch(`audio/${b.id}.json`);if(r.ok)metas.set(b.id,await r.json());else if(r.status===404)metas.set(b.id,null)}catch{}}return metas.get(b.id)||null};
-const clip=(b,m)=>{const v=m[$('voice').value]?$('voice').value:'heart',k=`${b.id}-${v}`;if(!clips.has(k)){if(clips.size>5){const o=clips.keys().next().value;clips.get(o).then(c=>c.url!==cur?.url&&URL.revokeObjectURL(c.url)).catch(()=>{});clips.delete(o)}
+const clip=(b,m)=>{const v=pick(m),k=`${b.id}-${v}`;if(!clips.has(k)){if(clips.size>5){const o=clips.keys().next().value;clips.get(o).then(c=>c.url!==cur?.url&&URL.revokeObjectURL(c.url)).catch(()=>{});clips.delete(o)}
  const p=fetch(`audio/${k}.mp3`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(x=>({url:URL.createObjectURL(new Blob([x],{type:'audio/mpeg'})),t:m[v].t}));p.catch(()=>clips.delete(k));clips.set(k,p)}return clips.get(k)};
 
 const LOOK=h=>h<11?'morning':h<16?'lunch':h<20?'evening':'night';
@@ -203,9 +210,11 @@ function playRec(b){tuned=false;start(b,0);scrollTo({top:0})}
 const jump=d=>{if(!cur?.b)return;cur.air=false;const n=cur.b.segments.length-1,s=Math.max(0,Math.min(n,segNow()+d));resumeAt(Math.max(0,cur.lines.findIndex(l=>l.si===s)))};
 $('prev').onclick=()=>jump(-1);$('next').onclick=()=>jump(1);
 const playStory=si=>{if(cur?.b===shown){cur.air=false;if(!talking)tuned=stay;resumeAt(cur.lines.findIndex(l=>l.si===si))}else{tuned=false;start(shown,linesOf(shown).findIndex(l=>l.si===si))}};
-$('music').onchange=()=>{store.set('radio-music',$('music').checked?'1':'0');if(!$('music').checked)bedOff();else if(tuned&&!talking)bedOn()};
-if(store.get('radio-music')==='0')$('music').checked=false;
-$('voice').onchange=()=>{store.set('radio-reader',$('voice').value);if(talking&&cur)resumeAt(cur.i)};
+/* the voice menu: a choice takes effect at once, and Continue closes the menu */
+const vnote=()=>{const m=shown&&metas.get(shown.id),v=$('voice').value;put($('vnote'),m&&v!=='heart'&&!m[v]?(v==='shebs'?'Shebs':'Michael')+' has not recorded this programme, so Grace reads it.':'All three are AI voices. Shebs is a copy of his real voice.')};
+$('voice').onchange=()=>{store.set('news-presenter',$('voice').value);vnote();if(talking&&cur)resumeAt(cur.i);else ui()};
+$('sound').ontoggle=vnote;
+$('sound').querySelector('form').onsubmit=e=>{e.preventDefault();$('sound').open=false;$('sound').querySelector('summary').focus()};
 addEventListener('click',e=>{if(!$('sound').contains(e.target))$('sound').open=false});
 addEventListener('keydown',e=>{if(e.key==='Escape')$('sound').open=false});
 
