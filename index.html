@@ -114,7 +114,7 @@ const lost=new Set(),pick=(m,id)=>{const v=$('voice').value;return m[v]&&!lost.h
 /* the voice of Shebs is played from the delivery repository, because the collector only copies the other two */
 const REPO='shebul-bit/shebstalksai-news';
 const from=(id,v)=>v==='shebs'?[`https://raw.githubusercontent.com/${REPO}/main/audio/${id}-shebs.mp3`,`https://cdn.jsdelivr.net/gh/${REPO}@main/audio/${id}-shebs.mp3`]:[`audio/${id}-${v}.mp3`];
-const grab=([u,...more])=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.blob()}).catch(e=>{if(more.length)return grab(more);throw e});
+const grab=(l,n=0)=>fetch(l[n%l.length]).then(r=>{if(!r.ok)throw 0;return r.blob()}).catch(e=>{if(n+1<Math.max(2,l.length))return new Promise(r=>setTimeout(r,500)).then(()=>grab(l,n+1));throw e});
 const metas=new Map(),est=b=>linesOf(b).reduce((a,l)=>a+words(l.text)/2.5+.35,0),len=b=>(()=>{const m=metas.get(b.id);return m?.[m&&pick(m,b.id)]?.d||est(b)})();
 const aired=()=>all.filter(b=>Date.parse(b.airAt)<=Date.now());
 const when=b=>{const d=new Date(b.airAt);return fDay.format(d)+', '+fTime.format(d).replace(':00','').replace(' ','')};
@@ -151,7 +151,11 @@ const au=new Audio(),clips=new Map();let blessed=false;
 const bless=()=>{if(blessed)return;blessed=true;const n=800,d=new DataView(new ArrayBuffer(44+n)),w=(o,t)=>[...t].forEach((c,i)=>d.setUint8(o+i,c.charCodeAt(0)));
  w(0,'RIFF');d.setUint32(4,36+n,true);w(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,8000,true);d.setUint16(32,1,true);d.setUint16(34,8,true);w(36,'data');d.setUint32(40,n,true);for(let i=0;i<n;i++)d.setUint8(44+i,128);
  au.src=URL.createObjectURL(new Blob([d],{type:'audio/wav'}));au.play().catch(()=>{})};
-const meta=async b=>{if(!metas.has(b.id)){try{const r=await fetch(`audio/${b.id}.json`);if(r.ok)metas.set(b.id,await r.json());else if(r.status===404)metas.set(b.id,null)}catch{}}return metas.get(b.id)||null};
+/* tries three times, and looks again after a minute when the voice of Shebs is still to come */
+const seen=new Map(),wait=ms=>new Promise(r=>setTimeout(r,ms));
+const meta=async b=>{const m=metas.get(b.id);if(m&&(m.shebs||Date.now()-seen.get(b.id)<6e4))return m;
+ for(let n=0;n<3;n++){try{const r=await fetch(`audio/${b.id}.json`,{cache:'no-cache'});if(r.ok){metas.set(b.id,await r.json());seen.set(b.id,Date.now());break}if(r.status===404){if(!m)metas.set(b.id,null);break}}catch{}if(m)break;await wait(700*(n+1))}
+ return metas.get(b.id)||null};
 const clip=(b,m)=>{const v=pick(m,b.id),k=`${b.id}-${v}`;if(!clips.has(k)){if(clips.size>5){const o=clips.keys().next().value;clips.get(o).then(c=>c.url!==cur?.url&&URL.revokeObjectURL(c.url)).catch(()=>{});clips.delete(o)}
  const p=grab(from(b.id,v)).then(x=>({url:URL.createObjectURL(new Blob([x],{type:'audio/mpeg'})),t:m[v].t,v}));p.catch(()=>clips.delete(k));clips.set(k,p)}return clips.get(k)};
 
