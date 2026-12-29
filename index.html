@@ -50,9 +50,10 @@ h1{font-size:clamp(36px,5.2vw,66px);line-height:1.02;letter-spacing:-.035em;over
 #disc>i:nth-child(1){inset:-130%;background:var(--r3)}#disc>i:nth-child(2){inset:-76%;background:var(--r2)}#disc>i:nth-child(3){inset:-32%;background:var(--r1)}
 #sun{position:absolute;inset:0;border-radius:50%;background:var(--sun);transition:background-color .5s}
 #pic{position:absolute;inset:-20% 0 0;overflow:hidden;border-radius:0 0 50% 50%/0 0 41.67% 41.67%}#pic img{position:absolute;width:120%;height:auto;max-width:none;left:-6.4%;top:1.7%}
-#live{position:absolute;z-index:2;left:50%;bottom:-30px;transform:translateX(-50%);width:284px;height:68px;padding:0 22px;border-radius:99px;background:#fff;color:#14172b;display:grid;grid-template-columns:28px 88px 88px;gap:12px;align-items:center;justify-content:center;text-align:left;white-space:nowrap;box-shadow:0 6px 22px #0003;outline-color:var(--ink)!important}
+#pic.none img{visibility:hidden}
+#live{position:absolute;z-index:2;left:50%;bottom:-30px;transform:translateX(-50%);width:284px;height:68px;padding:0 22px;border-radius:99px;background:#fff;color:#14172b;display:grid;grid-template-columns:28px 86px 92px;gap:12px;align-items:center;justify-content:center;text-align:left;white-space:nowrap;box-shadow:0 6px 22px #0003;outline-color:var(--ink)!important}
 #live:hover{background:#f1f2fa}#live svg{width:28px;height:28px}#live b{font-size:22px;font-weight:800}
-#ll{--dot:#8a90a8;display:flex;gap:10px;align-items:center;font-size:16px;font-weight:700;color:#565b75}#ll.live{--dot:#ff3b30;color:#14172b}#ll.play{--dot:#2f6bff;color:#14172b}
+#ll{--dot:#8a90a8;display:flex;gap:10px;align-items:center;font-size:16px;font-weight:700;color:#565b75}#ll.live{--dot:#ff3b30;color:#14172b}#ll.play{--dot:#2f6bff;color:#14172b}#ll.ready{--dot:#1a9a50;color:#14172b}
 #ll i{position:relative;flex:none;width:11px;height:11px;border-radius:50%;background:var(--dot)}#ll i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--dot);opacity:0}
 #ll.live i,#ll.play i{animation:dot 1.6s ease-in-out infinite}#ll.live i::after,#ll.play i::after{animation:halo 1.6s ease-out infinite}
 @keyframes dot{50%{opacity:.55}}@keyframes halo{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(2.5);opacity:0}}
@@ -88,7 +89,7 @@ footer{background:#1b2466;color:#fff;padding:40px clamp(20px,5vw,64px)}footer .i
 <section id="top" class="night">
 <header><div id="brand"><span>ShebsTalks<em>AI</em></span><b>News</b></div><div id="tools"><span id="clock"></span><details id="sound"><summary><span>Voice</span></summary><form><label for="voice">Choose your presenter</label><select id="voice"></select><p id="vnote"></p><button>Continue<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></form></details></div></header>
 <div id="hero"><div id="words"><p id="state">Latest bulletin</p><h1 id="bt">Tuning in…</h1><p id="sub"></p><p id="msg" role="status" hidden></p></div>
-<div id="cover"><div id="disc"><i></i><i></i><i></i><div id="sun"></div><div id="pic"><img src="shebs-2.webp?v=4" width="1086" height="1088" alt="Shebs, Technology Editor of ShebsTalksAI News, in a navy jacket and patterned white shirt"></div><button id="live"><svg viewBox="0 0 84 84" aria-hidden="true"><path id="icon"/></svg><b id="lt">Listen</b><span id="ll"><i></i><span id="lx">Off air</span></span></button></div><p id="by">Shebs, Technology Editor</p></div></div>
+<div id="cover"><div id="disc"><i></i><i></i><i></i><div id="sun"></div><div id="pic"><img id="face" src="shebs-2.webp?v=4" width="1086" height="1088" alt="Shebs, Technology Editor of ShebsTalksAI News, in a navy jacket and patterned white shirt"></div><button id="live"><svg viewBox="0 0 84 84" aria-hidden="true"><path id="icon"/></svg><b id="lt">Listen</b><span id="ll" class="ready"><i></i><span id="lx">Latest</span></span></button></div><p id="by">Shebs, Technology Editor</p></div></div>
 </section>
 <section id="today" aria-label="Today's bulletins"></section>
 <section id="now" class="band"><div class="in"><h2 id="what">In this bulletin</h2><div id="script"><p>Your first bulletin will appear here.</p></div></div></section>
@@ -143,7 +144,7 @@ const devVoices=()=>{const all=(synth?.getVoices()||[]).filter(v=>/^en/i.test(v.
  const pick=(sx,n)=>{for(const v of all){if(!n)break;if(sexOf(v)===sx&&!seen.has(key(v))){seen.add(key(v));out.push(v);n--}}};
  pick('f',3);pick('m',2);for(const v of all){if(out.length>=5)break;if(!seen.has(key(v))){seen.add(key(v));out.push(v)}}return out};
 /* recorded readers: one mp3 per bulletin and reader in audio/, with the start time of every sentence in audio/<id>.json */
-[['shebs','Shebs, Technology Editor'],['heart','Grace, news presenter'],['michael','Michael, news presenter']].forEach(([v,t])=>{const o=el('option','',t);o.value=v;$('voice').append(o)});
+[['shebs','Shebs, Technology Editor'],['heart','Grace, AI presenter'],['michael','Michael, AI presenter']].forEach(([v,t])=>{const o=el('option','',t);o.value=v;$('voice').append(o)});
 {const v=store.get('news-presenter');if(['heart','michael'].includes(v))$('voice').value=v}
 synth?.getVoices();
 const au=new Audio(),clips=new Map();let blessed=false;
@@ -219,7 +220,7 @@ const jump=d=>{if(!cur?.b)return;cur.air=false;const n=cur.b.segments.length-1,s
 $('prev').onclick=()=>jump(-1);$('next').onclick=()=>jump(1);
 const playStory=si=>{if(cur?.b===shown){cur.air=false;if(!talking)tuned=stay;resumeAt(cur.lines.findIndex(l=>l.si===si))}else{tuned=false;start(shown,linesOf(shown).findIndex(l=>l.si===si))}};
 /* the voice menu: a choice takes effect at once, and Continue closes the menu */
-const vnote=()=>{const m=shown&&metas.get(shown.id),v=$('voice').value;put($('vnote'),m&&v!=='heart'&&pick(m,shown.id)!==v?(v==='shebs'?'Shebs':'Michael')+' has not recorded this programme, so Grace reads it.':'All three are AI voices. Shebs is a copy of his real voice.')};
+const vnote=()=>{const m=shown&&metas.get(shown.id),v=$('voice').value;put($('vnote'),m&&v!=='heart'&&pick(m,shown.id)!==v?(v==='shebs'?'Shebs':'Michael')+' has not recorded this programme, so Grace reads it.':v==='shebs'?'This is my AI voice.':'This is an AI voice.')};
 $('voice').onchange=()=>{store.set('news-presenter',$('voice').value);vnote();if(talking&&cur)resumeAt(cur.i);else ui()};
 $('sound').ontoggle=vnote;
 $('sound').querySelector('form').onsubmit=e=>{e.preventDefault();$('sound').open=false;$('sound').querySelector('summary').focus()};
@@ -249,18 +250,26 @@ function recs(force){const a=aired(),k=a.map(b=>b.id+b.v).join()+dateOf(Date.now
  $('list').replaceChildren(...(all.length?cutTo.map(g=>{const d=el('div','day'),r=el('div');r.append(...g.map(b=>{const x=el('button','rec'),t=el('b',LOOK(hourOf(b)),short(b));if(short(b).length>5)t.style.fontSize='15px';x.append(t,el('span','',b.title),tri(18));x.onclick=()=>playRec(b);return x}));d.append(el('h3','',dateOf(g[0].airAt)===now?'Today':fDay.format(new Date(g[0].airAt))),r);return d}):[el('p','',q?'No bulletins match that search.':'Bulletins appear here as soon as they air.')]))}
 $('find').oninput=()=>recs(true);$('more').onclick=()=>{full=true;recs(true)};
 
+/* the picture and name follow the voice: the chosen presenter, or whoever is really reading */
+const PIC=n=>[`https://raw.githubusercontent.com/${REPO}/main/faces/${n}.webp`,`https://cdn.jsdelivr.net/gh/${REPO}@main/faces/${n}.webp`];
+const FACES={shebs:{src:[$('face').getAttribute('src')],alt:$('face').alt,by:'Shebs, Technology Editor'},heart:{src:PIC('grace'),alt:'Grace, an AI-generated presenter, in a coral blazer',by:'Grace, AI presenter'},michael:{src:PIC('michael'),alt:'Michael, an AI-generated presenter, in a dark green blazer',by:'Michael, AI presenter'}};
+const ready={},photo=v=>ready[v]??=new Promise((y,n)=>{const l=FACES[v].src,go=i=>{const m=new Image();m.onload=()=>y(l[i]);m.onerror=()=>i+1<l.length?go(i+1):n();m.src=l[i]};go(0)}).catch(()=>{delete ready[v];return null});
+let face='shebs';
+const setFace=()=>{const v=talking&&cur&&!cur.wait&&cur.url&&cur.v||$('voice').value;if(v===face)return;face=v;$('by').textContent=FACES[v].by;
+ photo(v).then(u=>{if(face!==v)return;$('pic').classList.toggle('none',!u);if(u){$('face').src=u;$('face').alt=FACES[v].alt}})};
+$('sound').addEventListener('toggle',()=>{photo('heart');photo('michael')},{once:true});
 let heroSeen=true;new IntersectionObserver(e=>{heroSeen=e[0].isIntersecting;ui()}).observe($('live'));
 function ui(){
  const a=aired()[0],si=segNow(),here=cur?.b?.segments[si]?.headline,mid=cur&&cur.b===shown&&(talking||cur.i>0);
  document.body.classList.toggle('talk',talking);
  $('icon').setAttribute('d',talking||tuned?PAUSE:PLAY);
- const live=!!shown&&(shown===a&&onAir(a)||talking&&cur?.b===shown&&cur.air),mode=talking&&cur?.wait?'':live?'live':talking?'play':'';
+ const live=!!shown&&(shown===a&&onAir(a)||talking&&cur?.b===shown&&cur.air),mode=talking&&cur?.wait?'':live?'live':talking?'play':'ready';
  put($('lt'),talking?'Pause':tuned?'Stop':mid?'Resume':'Listen');
- $('ll').className=mode;put($('lx'),talking&&cur?.wait?'Loading':live?'Live':talking?'Playing':'Off air');
+ $('ll').className=mode;put($('lx'),talking&&cur?.wait?'Loading':live?'Live':talking?'Playing':tuned?'Tuned in':!shown||shown===a?'Latest':'Catch up');
  document.querySelectorAll('.go').forEach(g=>{const on=talking&&cur?.b===shown&&+g.dataset.s===si;g.classList.toggle('now',on);put(g.lastChild,on?'Playing':'Play this story')});
  const dock=!!(cur?.b&&(talking||cur.i>0)&&!heroSeen);$('player').hidden=!dock;document.body.classList.toggle('dock',dock);
  if(dock){put($('ps'),here||cur.b.title);put($('pb'),when(cur.b));put($('play'),talking?'Pause':'Resume');$('prog').style.width=100*cur.i/cur.lines.length+'%'}
- mark();tick()}
+ setFace();mark();tick()}
 function tick(){
  put($('clock'),fClock.format(new Date()).slice(0,5)+' UK');recs();
  const a=aired()[0];if(tuned&&a&&a.id!==lastLive){lastLive=a.id;return start(a,0,'auto')}
