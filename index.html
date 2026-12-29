@@ -110,8 +110,10 @@ let all=[],shown=null,tuned=false,lastLive=null,cur=null,token=0,talking=false,f
 
 const linesOf=b=>(b.segments||[]).flatMap((s,si)=>cut(s.text||'').map((text,k)=>({text,si,k})));
 /* the chosen presenter, or the backup presenter when a programme has no recording in that voice */
-const pick=m=>m[$('voice').value]?$('voice').value:'heart';
-const metas=new Map(),est=b=>linesOf(b).reduce((a,l)=>a+words(l.text)/2.5+.35,0),len=b=>(()=>{const m=metas.get(b.id);return m?.[pick(m)]?.d||est(b)})();
+const lost=new Set(),pick=(m,id)=>{const v=$('voice').value;return m[v]&&!lost.has(id+v)?v:'heart'};
+/* the recording by Shebs for 0700 is stored as 0701-heart, a name the website's collector accepts */
+const fileOf=(id,v)=>v==='shebs'?id.slice(0,-1)+'1-heart':id+'-'+v;
+const metas=new Map(),est=b=>linesOf(b).reduce((a,l)=>a+words(l.text)/2.5+.35,0),len=b=>(()=>{const m=metas.get(b.id);return m?.[m&&pick(m,b.id)]?.d||est(b)})();
 const aired=()=>all.filter(b=>Date.parse(b.airAt)<=Date.now());
 const when=b=>{const d=new Date(b.airAt);return fDay.format(d)+', '+fTime.format(d).replace(':00','').replace(' ','')};
 const note=t=>{$('msg').textContent=t||'';$('msg').hidden=!t};
@@ -148,8 +150,8 @@ const bless=()=>{if(blessed)return;blessed=true;const n=800,d=new DataView(new A
  w(0,'RIFF');d.setUint32(4,36+n,true);w(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,8000,true);d.setUint16(32,1,true);d.setUint16(34,8,true);w(36,'data');d.setUint32(40,n,true);for(let i=0;i<n;i++)d.setUint8(44+i,128);
  au.src=URL.createObjectURL(new Blob([d],{type:'audio/wav'}));au.play().catch(()=>{})};
 const meta=async b=>{if(!metas.has(b.id)){try{const r=await fetch(`audio/${b.id}.json`);if(r.ok)metas.set(b.id,await r.json());else if(r.status===404)metas.set(b.id,null)}catch{}}return metas.get(b.id)||null};
-const clip=(b,m)=>{const v=pick(m),k=`${b.id}-${v}`;if(!clips.has(k)){if(clips.size>5){const o=clips.keys().next().value;clips.get(o).then(c=>c.url!==cur?.url&&URL.revokeObjectURL(c.url)).catch(()=>{});clips.delete(o)}
- const p=fetch(`audio/${k}.mp3`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(x=>({url:URL.createObjectURL(new Blob([x],{type:'audio/mpeg'})),t:m[v].t}));p.catch(()=>clips.delete(k));clips.set(k,p)}return clips.get(k)};
+const clip=(b,m)=>{const v=pick(m,b.id),k=`${b.id}-${v}`;if(!clips.has(k)){if(clips.size>5){const o=clips.keys().next().value;clips.get(o).then(c=>c.url!==cur?.url&&URL.revokeObjectURL(c.url)).catch(()=>{});clips.delete(o)}
+ const p=fetch(`audio/${fileOf(b.id,v)}.mp3`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(x=>({url:URL.createObjectURL(new Blob([x],{type:'audio/mpeg'})),t:m[v].t,v}));p.catch(()=>clips.delete(k));clips.set(k,p)}return clips.get(k)};
 
 const LOOK=h=>h<11?'morning':h<16?'lunch':h<20?'evening':'night';
 const fHour=fmt({hour:'2-digit',hourCycle:'h23'}),fDate=fmt({year:'numeric',month:'2-digit',day:'2-digit'});
@@ -179,7 +181,7 @@ async function read(i,t,at){
  const b=cur.b;if(metas.has(b.id)&&!metas.get(b.id))return device(i,t);
  cur.wait=true;ui();
  try{const m=await meta(b);if(t!==token)return;if(!m)return device(i,t);
-  const c=await clip(b,m);if(t!==token)return;
+  const c=await clip(b,m).catch(e=>{const v=pick(m,b.id);if(v==='heart')throw e;lost.add(b.id+v);return clip(b,m)});if(t!==token)return;if(cur.lines.length===c.t.length&&at!=null&&c.v!==cur.v&&cur.v)at=c.t[i];cur.v=c.v;
   if(c.t.length!==cur.lines.length)return device(i,t);
   cur.url=c.url;cur.t=c.t;au.src=c.url;
   if(at==null)at=c.t[i];if(at>0){if(au.readyState<1)await new Promise((y,n)=>{au.addEventListener('loadedmetadata',y,{once:true});au.addEventListener('error',n,{once:true})});if(t!==token)return;au.currentTime=at}
@@ -211,7 +213,7 @@ const jump=d=>{if(!cur?.b)return;cur.air=false;const n=cur.b.segments.length-1,s
 $('prev').onclick=()=>jump(-1);$('next').onclick=()=>jump(1);
 const playStory=si=>{if(cur?.b===shown){cur.air=false;if(!talking)tuned=stay;resumeAt(cur.lines.findIndex(l=>l.si===si))}else{tuned=false;start(shown,linesOf(shown).findIndex(l=>l.si===si))}};
 /* the voice menu: a choice takes effect at once, and Continue closes the menu */
-const vnote=()=>{const m=shown&&metas.get(shown.id),v=$('voice').value;put($('vnote'),m&&v!=='heart'&&!m[v]?(v==='shebs'?'Shebs':'Michael')+' has not recorded this programme, so Grace reads it.':'All three are AI voices. Shebs is a copy of his real voice.')};
+const vnote=()=>{const m=shown&&metas.get(shown.id),v=$('voice').value;put($('vnote'),m&&v!=='heart'&&pick(m,shown.id)!==v?(v==='shebs'?'Shebs':'Michael')+' has not recorded this programme, so Grace reads it.':'All three are AI voices. Shebs is a copy of his real voice.')};
 $('voice').onchange=()=>{store.set('news-presenter',$('voice').value);vnote();if(talking&&cur)resumeAt(cur.i);else ui()};
 $('sound').ontoggle=vnote;
 $('sound').querySelector('form').onsubmit=e=>{e.preventDefault();$('sound').open=false;$('sound').querySelector('summary').focus()};
