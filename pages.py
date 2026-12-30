@@ -5,6 +5,7 @@ from zoneinfo import ZoneInfo
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = 'https://www.shebstalksai.com/'
 NAMES = {'news': 'News', 'tool': 'AI tool of the day', 'explained': 'AI explained'}
+FOLLOW = '''<section id="follow" aria-label="Follow ShebsTalksAI"><div class="in"><h2>Follow ShebsTalksAI</h2><p>AI explained in short videos.</p><div class="fl"><a href="https://www.tiktok.com/@shebstalksai" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/shebstalksai" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@shebstalksai" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/share/1HbXNKgBsw/" target="_blank" rel="noopener">Facebook</a></div></div></section>'''
 COUNT = '''<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e0e808feb70d4ea89df751979bd53166"}'></script><!-- End Cloudflare Web Analytics -->'''
 ID = re.compile(r'^\d{4}-\d\d-\d\d-\d{4}$')
 FOOT = ['about.html', 'privacy.html']
@@ -28,6 +29,7 @@ h1{font-size:clamp(34px,6vw,54px);line-height:1.05;letter-spacing:-.035em;margin
 h2{font-size:27px;line-height:1.15;letter-spacing:-.02em;margin:44px 0 10px}main p{margin:0 0 14px;max-width:66ch}main>.in>:first-child{margin-top:12px}
 .src{font-size:15px;color:var(--soft)}nav{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;border-top:2px solid var(--line);margin-top:44px;padding-top:20px}nav a{flex:0 1 46%}
 ul{list-style:none;margin:0;padding:0}li a{display:flex;gap:16px;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--text)}li a:hover span{text-decoration:underline}li b{flex:0 0 52px}
+#follow{background:#ff7f5c;color:#2e0a02;padding:clamp(36px,5vw,60px) clamp(20px,5vw,64px)}#follow h2{margin:0}#follow p{margin:8px 0 20px}.fl{display:flex;flex-wrap:wrap;gap:12px}.fl a{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:99px;background:#2e0a02;color:#fff;font-weight:700;text-decoration:none}.fl a:hover{background:#5a1a0a}@media(max-width:520px){.fl{display:grid;grid-template-columns:1fr 1fr}.fl a{padding:0 10px}}
 footer{background:#1b2466;color:#fff}footer a{color:#fff;margin-right:20px;display:inline-block;padding:8px 0}footer p{margin:0 0 8px;max-width:66ch}
 """
 BRAND = '<a class="brand" href="/" aria-label="ShebsTalksAI News home">ShebsTalks<em>AI</em></a>'
@@ -43,6 +45,7 @@ def shell(title, desc, path, look, head, body, extra=''):
 <style>{CSS}</style>{extra}</head><body>
 <header class="{look}"><div class="in">{BRAND}{head}</div></header>
 <main><div class="in">{body}</div></main>
+{FOLLOW}
 <footer><div class="in"><p>Stories are found, written and read by AI. Every story lists its sources, so you can check it.</p>{links}</div></footer>
 {COUNT}</body></html>
 '''
