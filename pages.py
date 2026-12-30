@@ -15,11 +15,13 @@ FIXED = {'about.html': ('About', 'Who makes ShebsTalksAI News, how AI is used, a
 <h2>Who is behind it</h2><p>Shebs created ShebsTalksAI and is its Technology Editor. He sets the rules for what gets covered and how it is checked.</p>
 <h2>How each programme is made</h2><p>AI finds the stories, checks them against their sources, writes the script and reads it aloud. The voice of Shebs is an AI copy of his own voice, made with his permission. Grace and Michael are AI presenters, and their pictures are AI-made too.</p>
 <p>A person does not check every programme before it goes out, so mistakes can happen.</p>
-<h2>The rules it follows</h2><p>Every news story needs an original source and at least one independent report. Rumours are left out. Older stories are labelled as older. Sources are listed under every story, so you can check them.</p>'''),
+<h2>The rules it follows</h2><p>Every news story needs an original source and at least one independent report. Rumours are left out. Older stories are labelled as older. Sources are listed under every story, so you can check them.</p>
+<h2>Contact and corrections</h2><p>Spotted a mistake, or want to say hello? Email <a href="mailto:hello@shebstalksai.com">hello@shebstalksai.com</a>. If something is wrong, please say which programme it was in.</p>'''),
  'privacy.html': ('Privacy', 'What ShebsTalksAI News does and does not know about its visitors.', 'lunch', 'Privacy', '''<p>This site does not ask for your name or email, and it does not use advertising cookies.</p>
 <h2>What is saved on your device</h2><p>If you choose a presenter, your browser remembers that choice. It stays on your device, and you can clear it in your browser settings.</p>
 <h2>Who receives technical details</h2><p>Like most websites, the company that hosts this site, DreamHost, may log your internet address and browser type to keep it running and secure. Some recordings and pictures load from GitHub, or from jsDelivr if GitHub is unavailable, so those services also receive your internet address.</p>
-<h2>Counting visits</h2><p>Cloudflare Web Analytics counts visits, so we can see which pages are read, roughly where visitors are and which sites sent them. It does not use cookies or follow you around the web. Your browser contacts Cloudflare when a page opens.</p><h2>Links to other sites</h2><p>Sources and other links lead to websites with their own privacy rules.</p>''')}
+<h2>Counting visits</h2><p>Cloudflare Web Analytics counts visits, so we can see which pages are read, roughly where visitors are and which sites sent them. It does not use cookies or follow you around the web. Your browser contacts Cloudflare when a page opens.</p><h2>Links to other sites</h2><p>Sources and other links lead to websites with their own privacy rules.</p>
+<h2>If you email us</h2><p>We use your email address and message only to reply to you or to fix a mistake. To ask what we hold, or to have it deleted, email <a href="mailto:hello@shebstalksai.com">hello@shebstalksai.com</a>.</p>''')}
 e = lambda s: html.escape(str(s), quote=True)
 CSS = """@font-face{font-family:'Schibsted Grotesk';src:url(/sg.woff2) format('woff2');font-weight:400 900;font-display:swap}
 :root{color-scheme:light dark;--page:light-dark(#fff,#10132a);--text:light-dark(#14172b,#eef0fb);--soft:light-dark(#565b75,#b3b8d4);--line:light-dark(#cfd2e2,#383e66);--link:light-dark(#16204f,#c3ccff)}
@@ -43,6 +45,7 @@ BRAND = '<a class="brand" href="/" aria-label="ShebsTalksAI News home">ShebsTalk
 def shell(title, desc, path, look, head, body, extra=''):
     links = '<a href="/">Listen</a><a href="/programmes/">All programmes</a>' + ''.join(
         f'<a href="/{p}">{p[:-5].title()}</a>' for p in FOOT if os.path.exists(os.path.join(HERE, p)))
+    links += '<a href="mailto:hello@shebstalksai.com">hello@shebstalksai.com</a>'
     return f'''<!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><title>{e(title)} | ShebsTalksAI News</title>
 <meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}{path}">
