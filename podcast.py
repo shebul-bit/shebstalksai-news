@@ -42,8 +42,8 @@ def build(rows):
     order = sorted(eps, key=lambda i: eps[i]['airAt'], reverse=True)
     items = []
     for i in order:
-        p = eps[i]; t = uk(p['airAt']); page = f'{SITE}programmes/{i}.html'
-        notes = ('<p>In this episode:</p><ul>' + ''.join(f'<li>{x(h)}</li>' for h in p['parts']) + '</ul>'
+        p = eps[i]; t = uk(p['airAt']); page = p.get('link') or f'{SITE}programmes/{i}.html'
+        notes = p.get('notes') or ('<p>In this episode:</p><ul>' + ''.join(f'<li>{x(h)}</li>' for h in p['parts']) + '</ul>'
                  + (('<p>Sources: ' + ', '.join(f'<a href="{x(u)}">{x(n)}</a>' for n, u in p['sources']) + '</p>') if p['sources'] else '')
                  + f'<p><a href="{page}">Read this episode</a></p><p>{x(NOTE)}</p>')
         items.append(f'''<item><!-- {i} {int(t.timestamp())} -->
@@ -51,7 +51,7 @@ def build(rows):
 <description><![CDATA[{notes.replace("]]>", "]] >")}]]></description>
 <link>{page}</link><guid isPermaLink="false">shebstalksai-{i}</guid><pubDate>{format_datetime(t)}</pubDate>
 <enclosure url="{SITE}podcast/{i}.mp3" length="{p["bytes"]}" type="audio/mpeg"/>
-<itunes:duration>{p["seconds"]}</itunes:duration><itunes:explicit>false</itunes:explicit><itunes:episodeType>full</itunes:episodeType></item>
+<itunes:duration>{p["seconds"]}</itunes:duration><itunes:explicit>false</itunes:explicit><itunes:episodeType>{p.get("kind", "full")}</itunes:episodeType></item>
 ''')
     cover = open(os.path.join(folder, 'cover.jpg'), 'rb').read(); ver = hashlib.sha256(cover).hexdigest()
     feed = f'''<?xml version="1.0" encoding="UTF-8"?>

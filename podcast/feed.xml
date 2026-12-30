@@ -7,4 +7,10 @@
 <itunes:owner><itunes:name>ShebsTalksAI</itunes:name><itunes:email>hello@shebstalksai.com</itunes:email></itunes:owner>
 <itunes:image href="https://www.shebstalksai.com/podcast/cover-e63181ac.jpg"/><image><url>https://www.shebstalksai.com/podcast/cover-e63181ac.jpg</url><title>ShebsTalksAI News</title><link>https://www.shebstalksai.com/</link></image>
 <itunes:category text="News"><itunes:category text="Tech News"/></itunes:category><itunes:category text="Technology"/>
+<item><!-- 2026-12-30-1801 1798653060 -->
+<title>Welcome to ShebsTalksAI News</title><itunes:title>Welcome to ShebsTalksAI News</itunes:title>
+<description><![CDATA[<p>Meet Grace, and find out what you will hear: the AI news every morning, and one AI idea explained every evening, in plain English.</p><p>This podcast is made with AI. The stories are found, checked and written by AI, and read by Grace, an AI presenter.</p><p><a href="https://www.shebstalksai.com/">www.shebstalksai.com</a></p>]]></description>
+<link>https://www.shebstalksai.com/</link><guid isPermaLink="false">shebstalksai-2026-12-30-1801</guid><pubDate>Wed, 30 Dec 2026 17:51:00 +0000</pubDate>
+<enclosure url="https://www.shebstalksai.com/podcast/2026-12-30-1801.mp3" length="400763" type="audio/mpeg"/>
+<itunes:duration>40</itunes:duration><itunes:explicit>false</itunes:explicit><itunes:episodeType>trailer</itunes:episodeType></item>
 </channel></rss>

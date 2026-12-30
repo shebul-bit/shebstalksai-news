@@ -1,1 +1,15 @@
-{}
+{
+ "2026-12-30-1801": {
+  "airAt": "2026-12-30T17:51:00Z",
+  "bytes": 400763,
+  "from": "audio/2026-12-30-1801-heart.mp3",
+  "kind": "trailer",
+  "link": "https://www.shebstalksai.com/",
+  "notes": "<p>Meet Grace, and find out what you will hear: the AI news every morning, and one AI idea explained every evening, in plain English.</p><p>This podcast is made with AI. The stories are found, checked and written by AI, and read by Grace, an AI presenter.</p><p><a href=\"https://www.shebstalksai.com/\">www.shebstalksai.com</a></p>",
+  "parts": [],
+  "seconds": 40,
+  "sha256": "9028e7593a11e18bf119cc1d572e63ae144e222a6157db0651e31596cc0e0974",
+  "sources": [],
+  "title": "Welcome to ShebsTalksAI News"
+ }
+}
