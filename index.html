@@ -298,4 +298,4 @@ load();setInterval(load,5*60000);
 /* ask the website to collect anything new, then show it */
 const collect=()=>fetch('collect.php',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.changed)load()}).catch(()=>{});
 collect();setInterval(collect,4*60000);
-}</script></body></html>
+}</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e0e808feb70d4ea89df751979bd53166"}'></script><!-- End Cloudflare Web Analytics --></body></html>

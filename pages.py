@@ -5,13 +5,14 @@ from zoneinfo import ZoneInfo
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = 'https://www.shebstalksai.com/'
 NAMES = {'news': 'News', 'tool': 'AI tool of the day', 'explained': 'AI explained'}
+COUNT = '''<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e0e808feb70d4ea89df751979bd53166"}'></script><!-- End Cloudflare Web Analytics -->'''
 ID = re.compile(r'^\d{4}-\d\d-\d\d-\d{4}$')
 FOOT = ['about.html', 'privacy.html']
 # Pages that rarely change: name: (title, description, colour, heading, text)
 FIXED = {'privacy.html': ('Privacy', 'What ShebsTalksAI News does and does not know about its visitors.', 'lunch', 'Privacy', '''<p>This site does not ask for your name or email, and it does not use advertising cookies.</p>
 <h2>What is saved on your device</h2><p>If you choose a presenter, your browser remembers that choice. It stays on your device, and you can clear it in your browser settings.</p>
 <h2>Who receives technical details</h2><p>Like most websites, the company that hosts this site, DreamHost, may log your internet address and browser type to keep it running and secure. Some recordings and pictures load from GitHub, or from jsDelivr if GitHub is unavailable, so those services also receive your internet address.</p>
-<h2>Links to other sites</h2><p>Sources and other links lead to websites with their own privacy rules.</p>''')}
+<h2>Counting visits</h2><p>Cloudflare Web Analytics counts visits, so we can see which pages are read, roughly where visitors are and which sites sent them. It does not use cookies or follow you around the web. Your browser contacts Cloudflare when a page opens.</p><h2>Links to other sites</h2><p>Sources and other links lead to websites with their own privacy rules.</p>''')}
 e = lambda s: html.escape(str(s), quote=True)
 CSS = """@font-face{font-family:'Schibsted Grotesk';src:url(/sg.woff2) format('woff2');font-weight:400 900;font-display:swap}
 :root{color-scheme:light dark;--page:light-dark(#fff,#10132a);--text:light-dark(#14172b,#eef0fb);--soft:light-dark(#565b75,#b3b8d4);--line:light-dark(#cfd2e2,#383e66);--link:light-dark(#16204f,#c3ccff)}
@@ -43,7 +44,7 @@ def shell(title, desc, path, look, head, body, extra=''):
 <header class="{look}"><div class="in">{BRAND}{head}</div></header>
 <main><div class="in">{body}</div></main>
 <footer><div class="in"><p>Stories are found, written and read by AI. Every story lists its sources, so you can check it.</p>{links}</div></footer>
-</body></html>
+{COUNT}</body></html>
 '''
 
 def info(b):
