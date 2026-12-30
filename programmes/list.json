@@ -178,5 +178,10 @@
   "airAt": "2026-12-30T13:00:00Z",
   "title": "Gemini Notebook turns your notes into quizzes and audio",
   "type": "tool"
+ },
+ "2026-12-30-1800": {
+  "airAt": "2026-12-30T18:00:00Z",
+  "title": "Five AI bosses to face questions in US Congress in February",
+  "type": "news"
  }
 }
