@@ -1,0 +1,92 @@
+"""Writes one page per programme, the list of programmes, sitemap.xml and robots.txt from bulletins.json. Run by deliver.py."""
+import html, json, os, re
+from datetime import datetime
+from zoneinfo import ZoneInfo
+HERE = os.path.dirname(os.path.abspath(__file__))
+SITE = 'https://www.shebstalksai.com/'
+NAMES = {'news': 'News', 'tool': 'AI tool of the day', 'explained': 'AI explained'}
+ID = re.compile(r'^\d{4}-\d\d-\d\d-\d{4}$')
+FOOT = ['about.html', 'privacy.html']
+e = lambda s: html.escape(str(s), quote=True)
+CSS = """@font-face{font-family:'Schibsted Grotesk';src:url(/sg.woff2) format('woff2');font-weight:400 900;font-display:swap}
+:root{color-scheme:light dark;--page:light-dark(#fff,#10132a);--text:light-dark(#14172b,#eef0fb);--soft:light-dark(#565b75,#b3b8d4);--line:light-dark(#cfd2e2,#383e66);--link:light-dark(#16204f,#c3ccff)}
+.morning{--bg:#ffc93c;--ink:#2b1a00;--chat:#d5370f;--chatink:#fff}.lunch{--bg:#8ed1f7;--ink:#06263a;--chat:#d5370f;--chatink:#fff}.evening{--bg:#ff7f5c;--ink:#2e0a02;--chat:#2e0a02;--chatink:#fff}.night{--bg:#1b2466;--ink:#fff;--chat:#ff5a3d;--chatink:#111538}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--page);color:var(--text);font:18px/1.6 'Schibsted Grotesk','Helvetica Neue',Arial,sans-serif;overflow-wrap:break-word}
+a{color:var(--link)}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.in{max-width:760px;margin:auto}header,main,footer{padding:28px clamp(20px,5vw,64px)}
+header{background:var(--bg);color:var(--ink);padding-bottom:44px}header a{color:inherit}
+.brand{display:inline-flex;align-items:center;gap:.16em;font-size:26px;font-weight:800;letter-spacing:-.04em;line-height:1;text-decoration:none;min-height:44px}
+.brand em{position:relative;font-style:normal;background:var(--chat);color:var(--chatink);border-radius:.22em;padding:.12em .2em .16em}.brand em::after{content:"";position:absolute;left:.2em;top:calc(100% - 1px);width:.32em;height:.32em;background:inherit;clip-path:polygon(0 0,100% 0,0 100%)}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.05;letter-spacing:-.035em;margin:12px 0 22px;text-wrap:balance}.when{margin:32px 0 0;font-weight:700}
+.listen{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 28px;border-radius:99px;background:#fff;color:#14172b!important;font-weight:800;font-size:20px;text-decoration:none}
+h2{font-size:27px;line-height:1.15;letter-spacing:-.02em;margin:44px 0 10px}main p{margin:0 0 14px;max-width:66ch}main>.in>:first-child{margin-top:12px}
+.src{font-size:15px;color:var(--soft)}nav{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;border-top:2px solid var(--line);margin-top:44px;padding-top:20px}nav a{flex:0 1 46%}
+ul{list-style:none;margin:0;padding:0}li a{display:flex;gap:16px;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--text)}li a:hover span{text-decoration:underline}li b{flex:0 0 52px}
+footer{background:#1b2466;color:#fff}footer a{color:#fff;margin-right:20px;display:inline-block;padding:8px 0}footer p{margin:0 0 8px;max-width:66ch}
+"""
+BRAND = '<a class="brand" href="/" aria-label="ShebsTalksAI News home">ShebsTalks<em>AI</em></a>'
+
+def shell(title, desc, path, look, head, body, extra=''):
+    links = '<a href="/">Listen</a><a href="/programmes/">All programmes</a>' + ''.join(
+        f'<a href="/{p}">{p[:-5].title()}</a>' for p in FOOT if os.path.exists(os.path.join(HERE, p)))
+    return f'''<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>{e(title)} | ShebsTalksAI News</title>
+<meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}{path}">
+<meta property="og:site_name" content="ShebsTalksAI News"><meta property="og:type" content="{'article' if extra else 'website'}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{SITE}thumb.jpg?v=4"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>{CSS}</style>{extra}</head><body>
+<header class="{look}"><div class="in">{BRAND}{head}</div></header>
+<main><div class="in">{body}</div></main>
+<footer><div class="in"><p>Stories are found, written and read by AI. Every story lists its sources, so you can check it.</p>{links}</div></footer>
+</body></html>
+'''
+
+def info(b):
+    t = datetime.fromisoformat(b['airAt'].replace('Z', '+00:00')).astimezone(ZoneInfo('Europe/London'))
+    h = t.hour
+    return {'day': f'{t:%A} {t.day} {t:%B %Y}', 'time': (f'{h % 12 or 12}' + (f':{t:%M}' if t.minute else '') + ('pm' if h > 11 else 'am')),
+            'look': 'morning' if h < 11 else 'lunch' if h < 16 else 'evening' if h < 20 else 'night', 'kind': NAMES.get(b.get('type'), 'News'), 'iso': t.isoformat()}
+
+def short(s, n=155):
+    s = ' '.join(s.split())
+    return s if len(s) <= n else s[:n].rsplit(' ', 1)[0].rstrip('.,;:') + '...'
+
+def save(name, text):
+    p = os.path.join(HERE, name)
+    if os.path.exists(p) and open(p, encoding='utf-8').read() == text: return
+    with open(p, 'w', encoding='utf-8') as f: f.write(text)
+
+def build(rows):
+    os.makedirs(os.path.join(HERE, 'programmes'), exist_ok=True)
+    # list.json remembers every programme, so older ones stay in the list after they leave bulletins.json
+    lp = os.path.join(HERE, 'programmes', 'list.json')
+    known = json.load(open(lp, encoding='utf-8')) if os.path.exists(lp) else {}
+    good = [b for b in rows if ID.match(b['id'])]
+    for b in good: known[b['id']] = {'title': b['title'], 'airAt': b['airAt'], 'type': b.get('type', 'news')}
+    order = sorted(known, key=lambda i: known[i]['airAt'])
+    save('programmes/list.json', json.dumps(known, ensure_ascii=False, indent=1, sort_keys=True) + '\n')
+    for b in good:
+        i, d = b['id'], info(b); k = order.index(i); path = f'programmes/{i}.html'
+        st = [s for s in b['segments'] if s.get('kind') not in ('intro', 'outro')]
+        out = []
+        for s in st:
+            src = [x for x in s.get('sources') or [] if str(x.get('url', '')).startswith('https://')]
+            out.append(f'<h2>{e(s.get("headline", ""))}</h2><p>{e(s.get("text", ""))}</p>' + (
+                '<p class="src">Sources: ' + ', '.join(f'<a href="{e(x["url"])}" rel="noopener">{e(x["name"])}</a>' for x in src) + '</p>' if src else ''))
+        nav = [f'<a href="/programmes/{j}.html">{w}: {e(known[j]["title"])}</a>' for w, j in
+               (('Earlier', order[k - 1] if k else None), ('Next', order[k + 1] if k + 1 < len(order) else None)) if j]
+        desc = short(st[0]['text'] if st else b['title'])
+        ld = json.dumps({'@context': 'https://schema.org', '@type': 'NewsArticle' if b.get('type', 'news') == 'news' else 'Article', 'headline': b['title'], 'description': desc,
+                         'datePublished': d['iso'], 'image': SITE + 'thumb.jpg', 'mainEntityOfPage': SITE + path, 'inLanguage': 'en-GB',
+                         'author': {'@type': 'Organization', 'name': 'ShebsTalksAI News', 'url': SITE}, 'publisher': {'@type': 'Organization', 'name': 'ShebsTalksAI News', 'url': SITE}}, ensure_ascii=False).replace('<', '\\u003c')
+        head = f'<p class="when">{d["kind"]}, {d["day"]}, {d["time"]}</p><h1>{e(b["title"])}</h1><a class="listen" href="/#{i}">Listen to this</a>'
+        save(path, shell(b['title'], desc, path, d['look'], head, ''.join(out) + (f'<nav aria-label="More programmes">{"".join(nav)}</nav>' if nav else ''),
+                         f'<script type="application/ld+json">{ld}</script>'))
+    days = {}
+    for i in reversed(order): days.setdefault(info(known[i])['day'], []).append(i)
+    body = ''.join(f'<h2>{day}</h2><ul>' + ''.join(f'<li><a href="/programmes/{i}.html"><b>{info(known[i])["time"]}</b><span>{e(known[i]["title"])}</span></a></li>' for i in ids) + '</ul>' for day, ids in days.items())
+    save('programmes/index.html', shell('All programmes', 'Every ShebsTalksAI News programme to read or listen to: AI news, AI tools and AI explained in plain English.', 'programmes/', 'night', '<h1 style="margin-top:32px">All programmes</h1>', body))
+    urls = [('', known[order[-1]]['airAt']), ('programmes/', known[order[-1]]['airAt'])] + [(p, None) for p in FOOT if os.path.exists(os.path.join(HERE, p))] + [(f'programmes/{i}.html', known[i]['airAt']) for i in reversed(order)]
+    save('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}{u}</loc>' + (f'<lastmod>{m}</lastmod>' if m else '') + '</url>\n' for u, m in urls) + '</urlset>\n')
+    save('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /collect.php\n\nSitemap: {SITE}sitemap.xml\n')
+    return [f'programmes/{i}.html' for i in reversed(order)] + ['programmes/index.html', 'sitemap.xml', 'robots.txt'] + [p for p in FOOT if os.path.exists(os.path.join(HERE, p))]

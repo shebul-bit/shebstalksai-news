@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /collect.php
+
+Sitemap: https://www.shebstalksai.com/sitemap.xml

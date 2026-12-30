@@ -1,0 +1,182 @@
+{
+ "2026-12-21-1800": {
+  "airAt": "2026-12-21T18:00:00Z",
+  "title": "Only a third of England's secondary schools detail AI rules online",
+  "type": "news"
+ },
+ "2026-12-21-2200": {
+  "airAt": "2026-12-21T22:00:00Z",
+  "title": "From earlier: New AI rights promised in UK public services",
+  "type": "news"
+ },
+ "2026-12-22-0900": {
+  "airAt": "2026-12-22T09:00:00Z",
+  "title": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6",
+  "type": "news"
+ },
+ "2026-12-22-1300": {
+  "airAt": "2026-12-22T13:00:00Z",
+  "title": "Anthropic rewrites Claude's rulebook for AI teamwork",
+  "type": "news"
+ },
+ "2026-12-22-1800": {
+  "airAt": "2026-12-22T18:00:00Z",
+  "title": "AI could leave 110 billion pound hole in UK finances, think tank says",
+  "type": "news"
+ },
+ "2026-12-22-2200": {
+  "airAt": "2026-12-22T22:00:00Z",
+  "title": "Seven UK departments let civil servants use AI agents",
+  "type": "news"
+ },
+ "2026-12-23-0900": {
+  "airAt": "2026-12-23T09:00:00Z",
+  "title": "Meta lets Muse AI assistants work together",
+  "type": "news"
+ },
+ "2026-12-23-1300": {
+  "airAt": "2026-12-23T13:00:00Z",
+  "title": "OpenAI unveils GPT-Ada, but only for chosen partners",
+  "type": "news"
+ },
+ "2026-12-23-1800": {
+  "airAt": "2026-12-23T18:00:00Z",
+  "title": "Anthropic puts a 14-day speed limit on its newest AI model",
+  "type": "news"
+ },
+ "2026-12-23-2200": {
+  "airAt": "2026-12-23T22:00:00Z",
+  "title": "Independent check finds gaps in Anthropic's AI agent oversight",
+  "type": "news"
+ },
+ "2026-12-24-0900": {
+  "airAt": "2026-12-24T09:00:00Z",
+  "title": "PM chairs first Cabinet AI committee, with cyber security in focus",
+  "type": "news"
+ },
+ "2026-12-24-1300": {
+  "airAt": "2026-12-24T13:00:00Z",
+  "title": "ChatGPT can now create sound effects, music and voices",
+  "type": "news"
+ },
+ "2026-12-24-1800": {
+  "airAt": "2026-12-24T18:00:00Z",
+  "title": "AI hacking drives 3,000 per cent rise in calls for cyber help",
+  "type": "news"
+ },
+ "2026-12-24-2200": {
+  "airAt": "2026-12-24T22:00:00Z",
+  "title": "Microsoft brings Anthropic's newest Claude models to Office apps",
+  "type": "news"
+ },
+ "2026-12-25-0900": {
+  "airAt": "2026-12-25T09:00:00Z",
+  "title": "AI hacking fears send Xerox shares soaring",
+  "type": "news"
+ },
+ "2026-12-25-1300": {
+  "airAt": "2026-12-25T13:00:00Z",
+  "title": "Economists see AI warning signs for young jobseekers",
+  "type": "news"
+ },
+ "2026-12-25-1800": {
+  "airAt": "2026-12-25T18:00:00Z",
+  "title": "Hackers turn AI agents on US government networks",
+  "type": "news"
+ },
+ "2026-12-25-2200": {
+  "airAt": "2026-12-25T22:00:00Z",
+  "title": "King uses Christmas message to warn of AI's power for good and harm",
+  "type": "news"
+ },
+ "2026-12-26-0900": {
+  "airAt": "2026-12-26T09:00:00Z",
+  "title": "Chatbots drop safe health advice under pushback, study finds",
+  "type": "news"
+ },
+ "2026-12-26-1300": {
+  "airAt": "2026-12-26T13:00:00Z",
+  "title": "Dutch court orders Meta to halt sales of its smart glasses",
+  "type": "news"
+ },
+ "2026-12-26-1800": {
+  "airAt": "2026-12-26T18:00:00Z",
+  "title": "Trump says he will sign US curbs on AI chip exports",
+  "type": "news"
+ },
+ "2026-12-26-2200": {
+  "airAt": "2026-12-26T22:00:00Z",
+  "title": "Meta staff feared AI would cost publishers visitors, filing shows",
+  "type": "news"
+ },
+ "2026-12-27-0900": {
+  "airAt": "2026-12-27T09:00:00Z",
+  "title": "North Korean hackers used popular chatbots in crypto thefts",
+  "type": "news"
+ },
+ "2026-12-27-1300": {
+  "airAt": "2026-12-27T13:00:00Z",
+  "title": "AI-powered hackers hit more than 50 Chinese payment firms",
+  "type": "news"
+ },
+ "2026-12-27-1800": {
+  "airAt": "2026-12-27T18:00:00Z",
+  "title": "PlayStation privacy policy now allows AI training on user data",
+  "type": "news"
+ },
+ "2026-12-27-2200": {
+  "airAt": "2026-12-27T22:00:00Z",
+  "title": "Google stops newest Gemini models helping to break encryption",
+  "type": "news"
+ },
+ "2026-12-28-0700": {
+  "airAt": "2026-12-28T07:00:00Z",
+  "title": "US hospital group says AI-powered cyberattack is contained",
+  "type": "news"
+ },
+ "2026-12-28-1300": {
+  "airAt": "2026-12-28T13:00:00Z",
+  "title": "Be My AI describes the world around you for free",
+  "type": "tool"
+ },
+ "2026-12-28-1800": {
+  "airAt": "2026-12-28T18:00:00Z",
+  "title": "Singapore charges Megaspeed over Nvidia chip servers",
+  "type": "news"
+ },
+ "2026-12-28-2100": {
+  "airAt": "2026-12-28T21:00:00Z",
+  "title": "Why do AI chatbots make things up?",
+  "type": "explained"
+ },
+ "2026-12-29-0700": {
+  "airAt": "2026-12-29T07:00:00Z",
+  "title": "AI researchers say under oath that safety standards slipped",
+  "type": "news"
+ },
+ "2026-12-29-1300": {
+  "airAt": "2026-12-29T13:00:00Z",
+  "title": "Goblin Tools breaks big chores into small, doable steps",
+  "type": "tool"
+ },
+ "2026-12-29-1800": {
+  "airAt": "2026-12-29T18:00:00Z",
+  "title": "Recruitment boss says AI is devouring UK jobs",
+  "type": "news"
+ },
+ "2026-12-29-2100": {
+  "airAt": "2026-12-29T21:00:00Z",
+  "title": "What is prompt injection, and can AI be tricked?",
+  "type": "explained"
+ },
+ "2026-12-30-0700": {
+  "airAt": "2026-12-30T07:00:00Z",
+  "title": "Google says a hacker stole code from two Gemini AI models",
+  "type": "news"
+ },
+ "2026-12-30-1300": {
+  "airAt": "2026-12-30T13:00:00Z",
+  "title": "Gemini Notebook turns your notes into quizzes and audio",
+  "type": "tool"
+ }
+}

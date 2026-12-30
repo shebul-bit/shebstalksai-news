@@ -28,8 +28,13 @@ for i, fs in have.items():
         for f in fs: os.remove(os.path.join(audio, f))
 for f in os.listdir(audio):
     if f.endswith(OWN) and f[:-len(OWN)] not in whole: os.remove(os.path.join(audio, f))
+# Pages for readers and search engines. A fault here must never stop a programme from being delivered.
+try:
+    import pages
+    extra = pages.build(rows)
+except Exception as err: extra = []; print('PAGES NOT WRITTEN:', repr(err))
 site = ['sg.woff2', 'shebs-2.webp', 'thumb.jpg', 'icon.svg', 'index.html', 'bulletins.json']
-names = ['audio/' + f for i in whole for f in sorted(have[i])] + [f for f in site if os.path.exists(os.path.join(here, f))]
+names = ['audio/' + f for i in whole for f in sorted(have[i])] + [f for f in site + extra if os.path.exists(os.path.join(here, f))]
 files = {n: hashlib.sha256(open(os.path.join(here, n), 'rb').read()).hexdigest() for n in names}
 json.dump({'newest': ids[0], 'files': files}, open(os.path.join(here, 'manifest.json'), 'w'), indent=1)
 print('newest programme', ids[0], '| recordings', len(whole), '| newest has recording', ids[0] in whole, '| in the voice of Shebs', os.path.exists(os.path.join(audio, ids[0] + OWN)))
