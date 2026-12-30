@@ -7,6 +7,11 @@ SITE = 'https://www.shebstalksai.com/'
 NAMES = {'news': 'News', 'tool': 'AI tool of the day', 'explained': 'AI explained'}
 ID = re.compile(r'^\d{4}-\d\d-\d\d-\d{4}$')
 FOOT = ['about.html', 'privacy.html']
+# Pages that rarely change: name: (title, description, colour, heading, text)
+FIXED = {'privacy.html': ('Privacy', 'What ShebsTalksAI News does and does not know about its visitors.', 'lunch', 'Privacy', '''<p>This site does not ask for your name or email, and it does not use advertising cookies.</p>
+<h2>What is saved on your device</h2><p>If you choose a presenter, your browser remembers that choice. It stays on your device, and you can clear it in your browser settings.</p>
+<h2>Who receives technical details</h2><p>Like most websites, the company that hosts this site, DreamHost, may log your internet address and browser type to keep it running and secure. Some recordings and pictures load from GitHub, or from jsDelivr if GitHub is unavailable, so those services also receive your internet address.</p>
+<h2>Links to other sites</h2><p>Sources and other links lead to websites with their own privacy rules.</p>''')}
 e = lambda s: html.escape(str(s), quote=True)
 CSS = """@font-face{font-family:'Schibsted Grotesk';src:url(/sg.woff2) format('woff2');font-weight:400 900;font-display:swap}
 :root{color-scheme:light dark;--page:light-dark(#fff,#10132a);--text:light-dark(#14172b,#eef0fb);--soft:light-dark(#565b75,#b3b8d4);--line:light-dark(#cfd2e2,#383e66);--link:light-dark(#16204f,#c3ccff)}
@@ -58,6 +63,9 @@ def save(name, text):
 
 def build(rows):
     os.makedirs(os.path.join(HERE, 'programmes'), exist_ok=True)
+    for name in FIXED: open(os.path.join(HERE, name), 'a').close()
+    for name, (title, desc, look, h1, text) in FIXED.items():
+        save(name, shell(title, desc, name, look, f'<h1 style="margin-top:32px">{h1}</h1>', text))
     # list.json remembers every programme, so older ones stay in the list after they leave bulletins.json
     lp = os.path.join(HERE, 'programmes', 'list.json')
     known = json.load(open(lp, encoding='utf-8')) if os.path.exists(lp) else {}
