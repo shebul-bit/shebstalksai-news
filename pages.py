@@ -10,7 +10,13 @@ COUNT = '''<!-- Cloudflare Web Analytics --><script type='module' src='https://s
 ID = re.compile(r'^\d{4}-\d\d-\d\d-\d{4}$')
 FOOT = ['about.html', 'privacy.html']
 # Pages that rarely change: name: (title, description, colour, heading, text)
-FIXED = {'privacy.html': ('Privacy', 'What ShebsTalksAI News does and does not know about its visitors.', 'lunch', 'Privacy', '''<p>This site does not ask for your name or email, and it does not use advertising cookies.</p>
+FIXED = {'about.html': ('About', 'Who makes ShebsTalksAI News, how AI is used, and how stories are checked.', 'evening', 'About ShebsTalksAI News', '''<p>ShebsTalksAI News explains AI in plain English, for everyday people in the UK. You can listen or read, and it is free.</p>
+<h2>What is on, and when</h2><p>News at 7am and 6pm, an AI tool of the day at 1pm, and AI explained at 9pm. All UK time.</p>
+<h2>Who is behind it</h2><p>Shebs created ShebsTalksAI and is its Technology Editor. He sets the rules for what gets covered and how it is checked.</p>
+<h2>How each programme is made</h2><p>AI finds the stories, checks them against their sources, writes the script and reads it aloud. The voice of Shebs is an AI copy of his own voice, made with his permission. Grace and Michael are AI presenters, and their pictures are AI-made too.</p>
+<p>A person does not check every programme before it goes out, so mistakes can happen.</p>
+<h2>The rules it follows</h2><p>Every news story needs an original source and at least one independent report. Rumours are left out. Older stories are labelled as older. Sources are listed under every story, so you can check them.</p>'''),
+ 'privacy.html': ('Privacy', 'What ShebsTalksAI News does and does not know about its visitors.', 'lunch', 'Privacy', '''<p>This site does not ask for your name or email, and it does not use advertising cookies.</p>
 <h2>What is saved on your device</h2><p>If you choose a presenter, your browser remembers that choice. It stays on your device, and you can clear it in your browser settings.</p>
 <h2>Who receives technical details</h2><p>Like most websites, the company that hosts this site, DreamHost, may log your internet address and browser type to keep it running and secure. Some recordings and pictures load from GitHub, or from jsDelivr if GitHub is unavailable, so those services also receive your internet address.</p>
 <h2>Counting visits</h2><p>Cloudflare Web Analytics counts visits, so we can see which pages are read, roughly where visitors are and which sites sent them. It does not use cookies or follow you around the web. Your browser contacts Cloudflare when a page opens.</p><h2>Links to other sites</h2><p>Sources and other links lead to websites with their own privacy rules.</p>''')}

@@ -45,7 +45,7 @@ a{color:var(--link)}svg{flex:none;display:block;fill:currentColor}[hidden]{displ
 #cover{flex:none;margin:0 auto}
 #state{font-size:19px;font-weight:700;line-height:1.35}
 h1{font-size:clamp(36px,5.2vw,66px);line-height:1.02;letter-spacing:-.035em;overflow-wrap:break-word}
-#share{justify-self:start;min-height:44px;padding:0 20px;border:1.5px solid;border-radius:99px;background:none;color:inherit;font-weight:700;font-size:16px}footer nav a{color:#fff;margin-right:20px;display:inline-block;padding:8px 0}
+#acts{display:flex;flex-wrap:wrap;gap:10px}#acts a{text-decoration:none;display:inline-flex;align-items:center}#share,#acts a{min-height:44px;padding:0 20px;border:1.5px solid;border-radius:99px;background:none;color:inherit;font-weight:700;font-size:16px}footer nav a{color:#fff;margin-right:20px;display:inline-block;padding:8px 0}
 #sub{font-size:19px;max-width:32em}#msg{font-weight:700;border:1.5px solid;border-radius:12px;padding:12px 16px}
 #disc{position:relative;flex:none;margin:clamp(26px,3.4vw,44px) auto 34px;width:clamp(250px,31vw,390px);aspect-ratio:1}
 #disc>i{position:absolute;border-radius:50%;transition:background-color .5s,opacity .6s}
@@ -77,6 +77,7 @@ article h3{font-size:27px;line-height:1.12;letter-spacing:-.02em}article p{max-w
 #list{display:grid;gap:32px}.day{display:flex;flex-wrap:wrap;gap:12px 56px}.day h3{flex:1 1 200px;font-size:20px;line-height:1.3}.day>div{flex:4 1 320px;display:grid;gap:4px}
 .rec{text-align:left;border-radius:10px;background:var(--card);color:var(--text);display:flex;align-items:center;gap:16px;padding:0 18px 0 0;min-height:64px;overflow:hidden}
 .rec b{flex:none;align-self:stretch;width:74px;display:grid;place-items:center;background:var(--bg);color:var(--ink);font-size:18px;font-weight:800}.rec span{flex:1;font-weight:500;line-height:1.3;padding:10px 0}.rec:hover span{text-decoration:underline;text-underline-offset:3px}
+#ends{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}#ends a{font-weight:700;min-height:48px;display:inline-flex;align-items:center}
 #more{justify-self:start;min-height:48px;padding:0 24px;border-radius:99px;background:var(--text);color:var(--page);font-weight:700}
 footer{background:#1b2466;color:#fff;padding:40px clamp(20px,5vw,64px)}footer .in{display:flex;flex-wrap:wrap;gap:12px 56px;justify-content:space-between}footer b{font-size:20px;font-weight:800}footer p{flex:0 1 620px}
 #player{position:fixed;inset:auto 0 0;z-index:9;background:#14172b;color:#fff;border-top:1px solid #3a3f5e;display:flex;align-items:center;gap:12px;padding:16px clamp(16px,5vw,64px) 12px}
@@ -91,14 +92,14 @@ footer{background:#1b2466;color:#fff;padding:40px clamp(20px,5vw,64px)}footer .i
 </style></head><body>
 <section id="top" class="night">
 <header><div id="brand"><span>ShebsTalks<em>AI</em></span><b>News</b></div><div id="tools"><span id="clock"></span><details id="sound"><summary><span>Voice</span></summary><form><label for="voice">Choose your presenter</label><select id="voice"></select><p id="vnote"></p><button>Continue<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></form></details></div></header>
-<div id="hero"><div id="words"><p id="state">Latest bulletin</p><h1 id="bt">Tuning in…</h1><p id="sub"></p><p id="msg" role="status" hidden></p><button id="share" type="button">Share</button></div>
+<div id="hero"><div id="words"><p id="state">Latest bulletin</p><h1 id="bt">Tuning in…</h1><p id="sub"></p><p id="msg" role="status" hidden></p><div id="acts"><button id="share" type="button">Share</button><a href="/programmes/">All programmes</a></div></div>
 <div id="cover"><div id="disc"><i></i><i></i><i></i><div id="sun"></div><div id="pic"><img id="face" src="shebs-2.webp?v=4" width="1086" height="1088" alt="Shebs, Technology Editor of ShebsTalksAI News, in a navy jacket and patterned white shirt"></div><button id="live"><svg viewBox="0 0 84 84" aria-hidden="true"><path id="icon"/></svg><b id="lt">Listen</b><span id="ll" class="ready"><i></i><span id="lx">Latest</span></span></button></div><p id="by">Shebs, Technology Editor</p></div></div>
 </section>
 <section id="today" aria-label="Today's bulletins"></section>
 <section id="now" class="band"><div class="in"><h2 id="what">In this bulletin</h2><div id="script"><p>Your first bulletin will appear here.</p></div></div></section>
 <section id="follow" aria-label="Follow ShebsTalksAI"><div class="in"><h2>Follow ShebsTalksAI</h2><p>AI explained in short videos.</p><div class="fl"><a href="https://www.tiktok.com/@shebstalksai" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/shebstalksai" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@shebstalksai" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/share/1HbXNKgBsw/" target="_blank" rel="noopener">Facebook</a></div></div></section>
-<section id="recs" class="band"><div class="in"><div id="bar"><h2>Catch up</h2><label class="vh" for="find">Search past bulletins</label><input id="find" type="search" placeholder="Search past bulletins"></div><div id="list"></div><button id="more" hidden>Show earlier bulletins</button></div></section>
-<footer><div class="in"><b>ShebsTalksAI News</b><p>Stories are found, written and read by AI. Every story lists its sources, so you can check it. News at 7am and 6pm, AI tool of the day at 1pm, AI explained at 9pm. All UK time.</p><nav aria-label="Pages"><a href="/programmes/">All programmes</a><a href="/privacy.html">Privacy</a></nav></div></footer>
+<section id="recs" class="band"><div class="in"><div id="bar"><h2>Catch up</h2><label class="vh" for="find">Search past bulletins</label><input id="find" type="search" placeholder="Search past bulletins"></div><div id="list"></div><div id="ends"><button id="more" hidden>Show earlier bulletins</button><a href="/programmes/">See all programmes</a></div></div></section>
+<footer><div class="in"><b>ShebsTalksAI News</b><p>Stories are found, written and read by AI. Every story lists its sources, so you can check it. News at 7am and 6pm, AI tool of the day at 1pm, AI explained at 9pm. All UK time.</p><nav aria-label="Pages"><a href="/programmes/">All programmes</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a></nav></div></footer>
 <div id="player" role="region" aria-label="Player" hidden><u id="prog"></u><div><strong id="ps"></strong><small id="pb"></small></div><button id="prev">Back</button><button id="play">Pause</button><button id="next">Next</button></div>
 <script>{
 const $=i=>document.getElementById(i),SLOTS=[7,13,18,21],TYPES={7:'news',13:'tool',18:'news',21:'explained'},NAMES={news:'News',tool:'AI tool of the day',explained:'AI explained'},nice=h=>h>12?h-12+'pm':h+'am';
