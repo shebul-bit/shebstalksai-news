@@ -33,6 +33,11 @@ try:
     import pages
     extra = pages.build(rows)
 except Exception as err: extra = []; print('PAGES NOT WRITTEN:', repr(err))
+# The podcast: 7am news and 9pm AI explained. The website's podcast/feed.php collects it, so it stays out of manifest.json.
+try:
+    import podcast
+    podcast.build(rows)
+except Exception as err: print('PODCAST NOT WRITTEN:', repr(err))
 site = ['sg.woff2', 'shebs-2.webp', 'thumb.jpg', 'icon.svg', 'index.html', 'bulletins.json']
 names = ['audio/' + f for i in whole for f in sorted(have[i])] + [f for f in site + extra if os.path.exists(os.path.join(here, f))]
 files = {n: hashlib.sha256(open(os.path.join(here, n), 'rb').read()).hexdigest() for n in names}

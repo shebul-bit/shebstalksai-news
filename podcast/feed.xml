@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>ShebsTalksAI News</title><link>https://www.shebstalksai.com/</link><language>en-gb</language>
+<atom:link href="https://www.shebstalksai.com/podcast/feed.php" rel="self" type="application/rss+xml"/>
+<description>AI news in plain English, for everyday people in the UK. The news every morning, and one AI idea explained every evening, in a few minutes each. This podcast is made with AI. The stories are found, checked and written by AI, and read by Grace, an AI presenter. Every story lists its sources, so you can check it. Read or listen to more at www.shebstalksai.com</description><copyright>ShebsTalksAI</copyright>
+<itunes:author>ShebsTalksAI</itunes:author><itunes:type>episodic</itunes:type><itunes:explicit>false</itunes:explicit>
+<itunes:owner><itunes:name>ShebsTalksAI</itunes:name><itunes:email>hello@shebstalksai.com</itunes:email></itunes:owner>
+<itunes:image href="https://www.shebstalksai.com/podcast/cover-e63181ac.jpg"/><image><url>https://www.shebstalksai.com/podcast/cover-e63181ac.jpg</url><title>ShebsTalksAI News</title><link>https://www.shebstalksai.com/</link></image>
+<itunes:category text="News"><itunes:category text="Tech News"/></itunes:category><itunes:category text="Technology"/>
+</channel></rss>

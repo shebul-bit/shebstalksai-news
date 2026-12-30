@@ -1,0 +1,10 @@
+{
+ "feed": "6c0dc7aa00cc14bb858b642ead4239dfb19751e3ff9e45c0035fff2b8878eee4",
+ "files": {
+  "cover-e63181ac.jpg": {
+   "from": "podcast/cover.jpg",
+   "bytes": 424662,
+   "sha256": "e63181ac40637bbc7fe31f16d3e413b0795995fea2c092e4019b5ecf59d9b897"
+  }
+ }
+}
