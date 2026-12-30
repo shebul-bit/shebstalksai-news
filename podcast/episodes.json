@@ -11,5 +11,41 @@
   "sha256": "9028e7593a11e18bf119cc1d572e63ae144e222a6157db0651e31596cc0e0974",
   "sources": [],
   "title": "Welcome to ShebsTalksAI News"
+ },
+ "2026-12-30-2100": {
+  "airAt": "2026-12-30T21:00:00Z",
+  "bytes": 1161188,
+  "from": "audio/2026-12-30-2100-heart.mp3",
+  "parts": [
+   "The idea in plain words",
+   "An everyday example",
+   "Why it matters now",
+   "What to remember"
+  ],
+  "seconds": 116,
+  "sha256": "1f556d9f4f2f5f5db1d222a26fe974b0cdab846af863b61e86bfcbfc31bac064",
+  "sources": [
+   [
+    "OpenAI, 13 Mar",
+    "https://openai.com/en-GB/policies/how-your-data-is-used-to-improve-model-performance/"
+   ],
+   [
+    "Stanford HAI, 15 Oct 2025",
+    "https://hai.stanford.edu/news/be-careful-what-you-tell-your-ai-chatbot"
+   ],
+   [
+    "Google Gemini Apps Privacy Hub, 14 Dec",
+    "https://support.google.com/gemini/answer/13594961?hl=en-gb"
+   ],
+   [
+    "Which?, 1 Jul",
+    "https://www.which.co.uk/news/article/how-to-stop-ai-chatbots-from-using-your-data-ahT288p5wtTr"
+   ],
+   [
+    "Malwarebytes, 15 Sep",
+    "https://www.malwarebytes.com/blog/news/2026/09/how-to-opt-out-of-ai-chatbot-training"
+   ]
+  ],
+  "title": "AI explained: Do AI chatbots learn from what you type?"
  }
 }

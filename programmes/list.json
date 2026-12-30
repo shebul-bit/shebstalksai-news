@@ -183,5 +183,10 @@
   "airAt": "2026-12-30T18:00:00Z",
   "title": "Five AI bosses to face questions in US Congress in February",
   "type": "news"
+ },
+ "2026-12-30-2100": {
+  "airAt": "2026-12-30T21:00:00Z",
+  "title": "Do AI chatbots learn from what you type?",
+  "type": "explained"
  }
 }
