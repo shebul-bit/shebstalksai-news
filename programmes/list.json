@@ -203,5 +203,10 @@
   "airAt": "2026-12-31T18:00:00Z",
   "title": "Never give an AI agent your bank login, says UK watchdog",
   "type": "news"
+ },
+ "2026-12-31-2100": {
+  "airAt": "2026-12-31T21:00:00Z",
+  "title": "What is an AI agent, and how is it different from a chatbot?",
+  "type": "explained"
  }
 }
