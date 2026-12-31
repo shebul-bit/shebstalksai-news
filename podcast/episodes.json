@@ -47,5 +47,52 @@
    ]
   ],
   "title": "AI explained: Do AI chatbots learn from what you type?"
+ },
+ "2026-12-31-0700": {
+  "airAt": "2026-12-31T07:00:00Z",
+  "bytes": 2664012,
+  "from": "audio/2026-12-31-0700-heart.mp3",
+  "parts": [
+   "AI in the New Year Honours",
+   "Report: Grok trained using Claude",
+   "Meta's Muse terms challenged"
+  ],
+  "seconds": 266,
+  "sha256": "bb422f7261d1426fb40f2f3150efd24595b5b0722aac3179c59c2293ac339291",
+  "sources": [
+   [
+    "GOV.UK, 30 Dec",
+    "https://www.gov.uk/government/publications/new-year-2027-honours-department-for-business-innovation-science-and-trade/new-year-2027-honours-department-for-business-innovation-science-and-trade"
+   ],
+   [
+    "Business Matters, 30 Dec",
+    "https://bmmagazine.co.uk/news/new-year-honours-2027-business-leaders/"
+   ],
+   [
+    "Reuters via Yahoo Finance, 30 Dec",
+    "https://finance.yahoo.com/technology/ai/articles/spacex-covertly-used-anthropic-ai-165400431.html"
+   ],
+   [
+    "The New York Times, 30 Dec",
+    "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html"
+   ],
+   [
+    "Forbes, 30 Dec",
+    "https://www.forbes.com/sites/maryroeloffs/2026/12/30/spacex-engineers-caught-secretly-training-grok-on-anthropics-claude-report-says/"
+   ],
+   [
+    "Notebookcheck, 30 Dec",
+    "https://www.notebookcheck.net/Meta-Muse-terms-challenged-in-Germany-What-users-should-know.1491864.0.html"
+   ],
+   [
+    "MLex",
+    "https://www.mlex.com/mlex/articles/2571330/meta-s-ai-agent-muse-imposes-unfair-terms-german-consumer-group-warns"
+   ],
+   [
+    "Mobile World Live, 25 Nov",
+    "https://www.mobileworldlive.com/meta/meta-rolls-out-muse-ai-agent-to-uk-users/"
+   ]
+  ],
+  "title": "AI pioneer David Silver made a CBE in the New Year Honours | 31 December"
  }
 }
