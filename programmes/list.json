@@ -193,5 +193,10 @@
   "airAt": "2026-12-31T07:00:00Z",
   "title": "AI pioneer David Silver made a CBE in the New Year Honours",
   "type": "news"
+ },
+ "2026-12-31-1300": {
+  "airAt": "2026-12-31T13:00:00Z",
+  "title": "Merlin Bird ID names the birds you see and hear",
+  "type": "tool"
  }
 }
