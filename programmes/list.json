@@ -208,5 +208,10 @@
   "airAt": "2026-12-31T21:00:00Z",
   "title": "What is an AI agent, and how is it different from a chatbot?",
   "type": "explained"
+ },
+ "2027-01-01-0700": {
+  "airAt": "2027-01-01T07:00:00Z",
+  "title": "AI recorder firm Plaud says intruder reached customer files",
+  "type": "news"
  }
 }

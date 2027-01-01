@@ -118,5 +118,65 @@
    ]
   ],
   "title": "AI explained: What is an AI agent, and how is it different from a chatbot?"
+ },
+ "2027-01-01-0700": {
+  "airAt": "2027-01-01T07:00:00Z",
+  "bytes": 2804290,
+  "from": "audio/2027-01-01-0700-heart.mp3",
+  "parts": [
+   "Plaud recordings accessed",
+   "AI firms bring in outside checkers",
+   "Codex privacy switch did not work",
+   "From earlier: Britain's AI plan for the G20"
+  ],
+  "seconds": 280,
+  "sha256": "6f06ff99808aa800b72f2e4b74d31efa8d99c64b9f84e1e86177d2ea1f82f965",
+  "sources": [
+   [
+    "Plaud security notice, 31 Dec",
+    "https://security.plaud.ai/notice"
+   ],
+   [
+    "MACCUS, 1 Jan",
+    "https://maccus.fr/en/plaud-breach/"
+   ],
+   [
+    "Startup Fortune",
+    "https://startupfortune.com/plaud-says-an-intruder-accessed-customer-recordings-and-ai-transcripts/"
+   ],
+   [
+    "Semafor, 31 Dec",
+    "https://www.semafor.com/article/12/31/2026/ai-labs-hire-outside-safety-auditors-under-white-house-accord"
+   ],
+   [
+    "Let's Data Science, 1 Jan",
+    "https://letsdatascience.com/news/semafor-ai-labs-hire-outside-safety-auditors-under-white-hou-820c52fc"
+   ],
+   [
+    "CoinDesk, 30 Sep",
+    "https://www.coindesk.com/tech/2026/09/30/openai-google-and-meta-pledge-outside-ai-audits-under-voluntary-white-house-deal"
+   ],
+   [
+    "Codex issue report on GitHub, 30 Dec",
+    "https://github.com/openai/codex/issues/71902"
+   ],
+   [
+    "Retro AI Tracker, 31 Dec",
+    "https://retroaitracker.com/news/2026-12-31-codex-app-sent-code-changes-analytics-off"
+   ],
+   [
+    "Mooth",
+    "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
+   ],
+   [
+    "AFP via Yahoo Finance UK, 14 Dec",
+    "https://uk.finance.yahoo.com/news/uk-pm-burnham-pledges-ai-173554178.html"
+   ],
+   [
+    "PoliticsHome, 30 Dec",
+    "https://www.politicshome.com/news/article/ai-change-uk-2027"
+   ]
+  ],
+  "title": "AI recorder firm Plaud says intruder reached customer files | 1 January"
  }
 }
