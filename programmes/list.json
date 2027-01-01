@@ -218,5 +218,10 @@
   "airAt": "2027-01-01T13:00:00Z",
   "title": "Google Translate now helps you practise a new language",
   "type": "tool"
+ },
+ "2027-01-01-1800": {
+  "airAt": "2027-01-01T18:00:00Z",
+  "title": "European banks restrict online services as AI attack fears grow",
+  "type": "news"
  }
 }
