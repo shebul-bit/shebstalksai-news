@@ -223,5 +223,10 @@
   "airAt": "2027-01-01T18:00:00Z",
   "title": "European banks restrict online services as AI attack fears grow",
   "type": "news"
+ },
+ "2027-01-01-2100": {
+  "airAt": "2027-01-01T21:00:00Z",
+  "title": "How does facial recognition work, and can it get it wrong?",
+  "type": "explained"
  }
 }

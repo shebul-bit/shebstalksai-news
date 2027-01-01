@@ -178,5 +178,45 @@
    ]
   ],
   "title": "AI recorder firm Plaud says intruder reached customer files | 1 January"
+ },
+ "2027-01-01-2100": {
+  "airAt": "2027-01-01T21:00:00Z",
+  "bytes": 1096143,
+  "from": "audio/2027-01-01-2100-heart.mp3",
+  "parts": [
+   "The idea in plain words",
+   "An everyday example",
+   "Why it matters now",
+   "What to remember"
+  ],
+  "seconds": 110,
+  "sha256": "89bde050d01ff32f09f3ee3c7c9244631dc7c31b02fa77b691bdd5ce0f17fc3a",
+  "sources": [
+   [
+    "Information Commissioner's Office, Opinion on live facial recognition",
+    "https://ico.org.uk/media2/mzuhzpwr/ico-opinion-the-use-of-lfr-in-public-places-20210618.pdf"
+   ],
+   [
+    "Home Office, Police use of facial recognition: a guide",
+    "https://www.gov.uk/government/publications/police-use-of-facial-recognition/police-use-of-facial-recognition-a-guide-accessible-version"
+   ],
+   [
+    "Big Brother Watch, Shops' use of live facial recognition",
+    "https://bigbrotherwatch.org.uk/?p=36021"
+   ],
+   [
+    "BBC News via Yahoo, 27 Dec",
+    "https://www.yahoo.com/news/world/articles/b-m-investigated-watchdog-man-214249003.html"
+   ],
+   [
+    "Nation.Cymru, 21 Dec",
+    "https://nation.cymru/news/bm-under-investigation-after-welsh-shopper-falsely-accused-of-theft-using-facial-recognition"
+   ],
+   [
+    "Information Commissioner's Office, Getting copies of your information",
+    "https://ico.org.uk/for-the-public/getting-copies-of-your-information-subject-access-request"
+   ]
+  ],
+  "title": "AI explained: How does facial recognition work, and can it get it wrong?"
  }
 }
