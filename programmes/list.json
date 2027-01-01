@@ -213,5 +213,10 @@
   "airAt": "2027-01-01T07:00:00Z",
   "title": "AI recorder firm Plaud says intruder reached customer files",
   "type": "news"
+ },
+ "2027-01-01-1300": {
+  "airAt": "2027-01-01T13:00:00Z",
+  "title": "Google Translate now helps you practise a new language",
+  "type": "tool"
  }
 }
