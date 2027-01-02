@@ -218,5 +218,48 @@
    ]
   ],
   "title": "AI explained: How does facial recognition work, and can it get it wrong?"
+ },
+ "2027-01-02-0700": {
+  "airAt": "2027-01-02T07:00:00Z",
+  "bytes": 2594788,
+  "from": "audio/2027-01-02-0700-heart.mp3",
+  "parts": [
+   "AI boom lifts South Korea",
+   "Economists on AI and jobs",
+   "China: AI cannot be an inventor"
+  ],
+  "seconds": 259,
+  "sha256": "c323db2c8378a923165a86853daf2aa8849b8ffac90246d2a66466b59710e3e5",
+  "sources": [
+   [
+    "Reuters via Yahoo Finance, 1 Jan",
+    "https://finance.yahoo.com/economy/articles/south-korea-exports-post-best-010537434.html"
+   ],
+   [
+    "AFP via Insider Paper, 1 Jan",
+    "https://insiderpaper.com/ai-chip-boom-drives-south-korea-exports-to-53-year-high/"
+   ],
+   [
+    "Financial Times via To Vima, 1 Jan",
+    "https://www.tovima.com/financial-times/big-economies-set-to-withstand-ai-jobs-disruption-in-2027-ft-poll-finds/"
+   ],
+   [
+    "Euronews, 1 Jan",
+    "https://www.euronews.com/2027/01/01/from-job-losses-to-humanoid-robots-seven-things-experts-predict-for-ai-in-2027"
+   ],
+   [
+    "Supreme People's Court of China, 28 Dec",
+    "https://ipc.court.gov.cn/zh-cn/news/view-6386.html"
+   ],
+   [
+    "AI.info, 31 Dec",
+    "https://ai.info/news/china-supreme-court-dabus-ai-patent-inventor"
+   ],
+   [
+    "Digital Watch Observatory",
+    "https://dig.watch/updates/patent-ai-inventor-china-dabus-top-court"
+   ]
+  ],
+  "title": "AI boom gives South Korea fastest export growth since 1973 | 2 January"
  }
 }
