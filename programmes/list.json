@@ -233,5 +233,10 @@
   "airAt": "2027-01-02T07:00:00Z",
   "title": "AI boom gives South Korea fastest export growth since 1973",
   "type": "news"
+ },
+ "2027-01-02-1300": {
+  "airAt": "2027-01-02T13:00:00Z",
+  "title": "Transkribus turns old handwriting into text you can read",
+  "type": "tool"
  }
 }
